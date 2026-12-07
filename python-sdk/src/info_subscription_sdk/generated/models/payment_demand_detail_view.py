@@ -16,11 +16,11 @@ class PaymentDemandDetailView(Parsable):
     """
     # The total amount on the detail/line (NOT the Unit amount).
     amount: Optional[float] = None
-    # Gets or sets the currency.
+    # The currency.
     currency: Optional[str] = None
-    # Gets or sets the identifier.
+    # The identifier.
     id: Optional[UUID] = None
-    # Gets or sets the identifier of the next subscription.
+    # The identifier of the next subscription, if the detail relates to a subscription.
     next_subscription_id: Optional[UUID] = None
     # The identifier of the order the detail is associated with (if any).
     order_id: Optional[UUID] = None
@@ -28,11 +28,11 @@ class PaymentDemandDetailView(Parsable):
     period: Optional[Period] = None
     # The quantity sold. If not defined defaults to 1.
     quantity: Optional[int] = None
-    # Gets or sets the identifier of the subscriber.
+    # The identifier of the subscriber.
     subscriber_id: Optional[UUID] = None
-    # Gets or sets the identifier of the subscription.
+    # The identifier of the subscription.
     subscription_id: Optional[UUID] = None
-    # Gets or sets the tax details.
+    # The tax details.
     tax_details: Optional[list[ProductTaxDetailView]] = None
     
     @staticmethod

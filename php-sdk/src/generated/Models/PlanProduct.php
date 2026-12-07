@@ -9,18 +9,8 @@ use Microsoft\Kiota\Abstractions\Serialization\SerializationWriter;
 /**
  * Specifies a product with quantity and optional unit price for a subscription plan.
 */
-class PlanProduct implements Parsable 
+class PlanProduct extends PlanProductBase implements Parsable 
 {
-    /**
-     * @var string|null $productId Gets or sets the identifier of the product.
-    */
-    private ?string $productId = null;
-    
-    /**
-     * @var int|null $quantity Gets or sets the quantity.
-    */
-    private ?int $quantity = null;
-    
     /**
      * @var Price|null $unitPrice Represents a flattened DTO version of the Price class.
     */
@@ -41,27 +31,9 @@ class PlanProduct implements Parsable
     */
     public function getFieldDeserializers(): array {
         $o = $this;
-        return  [
-            'productId' => fn(ParseNode $n) => $o->setProductId($n->getStringValue()),
-            'quantity' => fn(ParseNode $n) => $o->setQuantity($n->getIntegerValue()),
+        return array_merge(parent::getFieldDeserializers(), [
             'unitPrice' => fn(ParseNode $n) => $o->setUnitPrice($n->getObjectValue([Price::class, 'createFromDiscriminatorValue'])),
-        ];
-    }
-
-    /**
-     * Gets the productId property value. Gets or sets the identifier of the product.
-     * @return string|null
-    */
-    public function getProductId(): ?string {
-        return $this->productId;
-    }
-
-    /**
-     * Gets the quantity property value. Gets or sets the quantity.
-     * @return int|null
-    */
-    public function getQuantity(): ?int {
-        return $this->quantity;
+        ]);
     }
 
     /**
@@ -77,25 +49,8 @@ class PlanProduct implements Parsable
      * @param SerializationWriter $writer Serialization writer to use to serialize this model
     */
     public function serialize(SerializationWriter $writer): void {
-        $writer->writeStringValue('productId', $this->getProductId());
-        $writer->writeIntegerValue('quantity', $this->getQuantity());
+        parent::serialize($writer);
         $writer->writeObjectValue('unitPrice', $this->getUnitPrice());
-    }
-
-    /**
-     * Sets the productId property value. Gets or sets the identifier of the product.
-     * @param string|null $value Value to set for the productId property.
-    */
-    public function setProductId(?string $value): void {
-        $this->productId = $value;
-    }
-
-    /**
-     * Sets the quantity property value. Gets or sets the quantity.
-     * @param int|null $value Value to set for the quantity property.
-    */
-    public function setQuantity(?int $value): void {
-        $this->quantity = $value;
     }
 
     /**

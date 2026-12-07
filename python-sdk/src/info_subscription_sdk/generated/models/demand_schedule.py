@@ -21,6 +21,8 @@ class DemandSchedule(Parsable):
     order_id: Optional[UUID] = None
     # Gets or sets OrganizationId identifier.
     organization_id: Optional[UUID] = None
+    # The payment demand identity reserved by this schedule; absent on legacy schedules.
+    payment_demand_id: Optional[UUID] = None
     # Gets or sets the payment method
     payment_method: Optional[str] = None
     # Gets or sets the payment method type
@@ -56,6 +58,7 @@ class DemandSchedule(Parsable):
             "id": lambda n : setattr(self, 'id', n.get_uuid_value()),
             "orderId": lambda n : setattr(self, 'order_id', n.get_uuid_value()),
             "organizationId": lambda n : setattr(self, 'organization_id', n.get_uuid_value()),
+            "paymentDemandId": lambda n : setattr(self, 'payment_demand_id', n.get_uuid_value()),
             "paymentMethod": lambda n : setattr(self, 'payment_method', n.get_str_value()),
             "paymentMethodType": lambda n : setattr(self, 'payment_method_type', n.get_str_value()),
             "preliminaryDemandId": lambda n : setattr(self, 'preliminary_demand_id', n.get_uuid_value()),
@@ -78,6 +81,7 @@ class DemandSchedule(Parsable):
         writer.write_uuid_value("id", self.id)
         writer.write_uuid_value("orderId", self.order_id)
         writer.write_uuid_value("organizationId", self.organization_id)
+        writer.write_uuid_value("paymentDemandId", self.payment_demand_id)
         writer.write_str_value("paymentMethod", self.payment_method)
         writer.write_str_value("paymentMethodType", self.payment_method_type)
         writer.write_uuid_value("preliminaryDemandId", self.preliminary_demand_id)

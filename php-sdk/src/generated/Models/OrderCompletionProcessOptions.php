@@ -12,7 +12,7 @@ use Microsoft\Kiota\Abstractions\Serialization\SerializationWriter;
 class OrderCompletionProcessOptions implements Parsable 
 {
     /**
-     * @var int|null $maxPollingTimeout The maximum wait/polling timeout, in milliseconds before the API will no longer wait and produce a synchronous result. Set to 0 or negative to disable polling entirely.                         The system max timeout takes precedence over this setting.             The completion process may timeout before this setting is reached.             The max timeout is currently aproximately 60 seconds, but is subject to change.             Waiting for this long is NOT recommended.
+     * @var int|null $maxPollingTimeout The maximum wait/polling timeout in milliseconds. Set to 0 to disable polling, or use a value from 10 to 60000 inclusive.                         The system max timeout takes precedence over this setting.             The completion process may timeout before this setting is reached.             The max timeout is currently aproximately 60 seconds, but is subject to change.             Waiting for this long is NOT recommended.
     */
     private ?int $maxPollingTimeout = null;
     
@@ -44,7 +44,7 @@ class OrderCompletionProcessOptions implements Parsable
     }
 
     /**
-     * Gets the maxPollingTimeout property value. The maximum wait/polling timeout, in milliseconds before the API will no longer wait and produce a synchronous result. Set to 0 or negative to disable polling entirely.                         The system max timeout takes precedence over this setting.             The completion process may timeout before this setting is reached.             The max timeout is currently aproximately 60 seconds, but is subject to change.             Waiting for this long is NOT recommended.
+     * Gets the maxPollingTimeout property value. The maximum wait/polling timeout in milliseconds. Set to 0 to disable polling, or use a value from 10 to 60000 inclusive.                         The system max timeout takes precedence over this setting.             The completion process may timeout before this setting is reached.             The max timeout is currently aproximately 60 seconds, but is subject to change.             Waiting for this long is NOT recommended.
      * @return int|null
     */
     public function getMaxPollingTimeout(): ?int {
@@ -60,7 +60,7 @@ class OrderCompletionProcessOptions implements Parsable
     }
 
     /**
-     * Sets the maxPollingTimeout property value. The maximum wait/polling timeout, in milliseconds before the API will no longer wait and produce a synchronous result. Set to 0 or negative to disable polling entirely.                         The system max timeout takes precedence over this setting.             The completion process may timeout before this setting is reached.             The max timeout is currently aproximately 60 seconds, but is subject to change.             Waiting for this long is NOT recommended.
+     * Sets the maxPollingTimeout property value. The maximum wait/polling timeout in milliseconds. Set to 0 to disable polling, or use a value from 10 to 60000 inclusive.                         The system max timeout takes precedence over this setting.             The completion process may timeout before this setting is reached.             The max timeout is currently aproximately 60 seconds, but is subject to change.             Waiting for this long is NOT recommended.
      * @param int|null $value Value to set for the maxPollingTimeout property.
     */
     public function setMaxPollingTimeout(?int $value): void {

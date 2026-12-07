@@ -19,10 +19,8 @@ class PaymentDemandTransaction(Parsable):
     description: Optional[str] = None
     # Defines a time period, where both Start and End are inclusive. If only start is given, the period represents and instant in time (useful for instance defining single transactions with no time component).
     period: Optional[Period] = None
-    # The total price/amount of the line (NOT the unit price).
+    # The total price/amount of the line (NOT the unit price). When tax details are given, their tax inclusive amounts must add up to this.
     price: Optional[float] = None
-    # The quantity of the product. If not defined defaults to 1.
-    quantity: Optional[int] = None
     # A breakdown of how tax is divided for the transaction.
     tax_details: Optional[list[CreateProductTaxDetail]] = None
     
@@ -53,7 +51,6 @@ class PaymentDemandTransaction(Parsable):
             "description": lambda n : setattr(self, 'description', n.get_str_value()),
             "period": lambda n : setattr(self, 'period', n.get_object_value(Period)),
             "price": lambda n : setattr(self, 'price', n.get_float_value()),
-            "quantity": lambda n : setattr(self, 'quantity', n.get_int_value()),
             "taxDetails": lambda n : setattr(self, 'tax_details', n.get_collection_of_object_values(CreateProductTaxDetail)),
         }
         return fields
@@ -70,7 +67,6 @@ class PaymentDemandTransaction(Parsable):
         writer.write_str_value("description", self.description)
         writer.write_object_value("period", self.period)
         writer.write_float_value("price", self.price)
-        writer.write_int_value("quantity", self.quantity)
         writer.write_collection_of_object_values("taxDetails", self.tax_details)
     
 

@@ -69,8 +69,6 @@ namespace Info.Subscription.Dotnet.Models
 #endif
         /// <summary>Gets or sets the price.</summary>
         public double? Price { get; set; }
-        /// <summary>Gets or sets the identifier of the price type.</summary>
-        public Guid? PriceTypeId { get; set; }
         /// <summary>Gets or sets the start date.</summary>
         public DateTimeOffset? StartDate { get; set; }
         /// <summary>Gets or sets the identifier of the tax group.</summary>
@@ -106,7 +104,6 @@ namespace Info.Subscription.Dotnet.Models
                 { "organizationId", n => { OrganizationId = n.GetGuidValue(); } },
                 { "partNo", n => { PartNo = n.GetStringValue(); } },
                 { "price", n => { Price = n.GetDoubleValue(); } },
-                { "priceTypeId", n => { PriceTypeId = n.GetGuidValue(); } },
                 { "startDate", n => { StartDate = n.GetDateTimeOffsetValue(); } },
                 { "taxGroupId", n => { TaxGroupId = n.GetGuidValue(); } },
             };
@@ -131,7 +128,6 @@ namespace Info.Subscription.Dotnet.Models
             writer.WriteGuidValue("organizationId", OrganizationId);
             writer.WriteStringValue("partNo", PartNo);
             writer.WriteDoubleValue("price", Price);
-            writer.WriteGuidValue("priceTypeId", PriceTypeId);
             writer.WriteDateTimeOffsetValue("startDate", StartDate);
             writer.WriteGuidValue("taxGroupId", TaxGroupId);
         }

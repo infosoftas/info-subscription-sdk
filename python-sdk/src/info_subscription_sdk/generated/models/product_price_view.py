@@ -23,8 +23,6 @@ class ProductPriceView(Parsable):
     number_of_editions: Optional[int] = None
     # Gets or sets the price.
     price: Optional[float] = None
-    # Gets or sets the identifier of the pricetype.
-    price_type_id: Optional[UUID] = None
     # Gets or sets the identifier of the product.
     product_id: Optional[UUID] = None
     # Gets or sets the start date.
@@ -53,7 +51,6 @@ class ProductPriceView(Parsable):
             "id": lambda n : setattr(self, 'id', n.get_uuid_value()),
             "numberOfEditions": lambda n : setattr(self, 'number_of_editions', n.get_int_value()),
             "price": lambda n : setattr(self, 'price', n.get_float_value()),
-            "priceTypeId": lambda n : setattr(self, 'price_type_id', n.get_uuid_value()),
             "productId": lambda n : setattr(self, 'product_id', n.get_uuid_value()),
             "startDate": lambda n : setattr(self, 'start_date', n.get_datetime_value()),
         }
@@ -73,7 +70,6 @@ class ProductPriceView(Parsable):
         writer.write_uuid_value("id", self.id)
         writer.write_int_value("numberOfEditions", self.number_of_editions)
         writer.write_float_value("price", self.price)
-        writer.write_uuid_value("priceTypeId", self.price_type_id)
         writer.write_uuid_value("productId", self.product_id)
         writer.write_datetime_value("startDate", self.start_date)
     
