@@ -6,7 +6,7 @@ from typing import Any, Optional, TYPE_CHECKING, Union
 from uuid import UUID
 
 if TYPE_CHECKING:
-    from .subscription_plan_draft import SubscriptionPlanDraft
+    from .infosoft.s4.api.data_contracts.v1.subscription_plan_draft import SubscriptionPlanDraft
     from .template_plan_reference import TemplatePlanReference
 
 @dataclass
@@ -37,10 +37,10 @@ class PlanSelection(Parsable):
         The deserialization information for the current model
         Returns: dict[str, Callable[[ParseNode], None]]
         """
-        from .subscription_plan_draft import SubscriptionPlanDraft
+        from .infosoft.s4.api.data_contracts.v1.subscription_plan_draft import SubscriptionPlanDraft
         from .template_plan_reference import TemplatePlanReference
 
-        from .subscription_plan_draft import SubscriptionPlanDraft
+        from .infosoft.s4.api.data_contracts.v1.subscription_plan_draft import SubscriptionPlanDraft
         from .template_plan_reference import TemplatePlanReference
 
         fields: dict[str, Callable[[Any], None]] = {

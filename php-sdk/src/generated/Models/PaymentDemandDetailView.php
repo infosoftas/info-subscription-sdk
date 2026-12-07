@@ -18,17 +18,17 @@ class PaymentDemandDetailView implements Parsable
     private ?float $amount = null;
     
     /**
-     * @var string|null $currency Gets or sets the currency.
+     * @var string|null $currency The currency.
     */
     private ?string $currency = null;
     
     /**
-     * @var string|null $id Gets or sets the identifier.
+     * @var string|null $id The identifier.
     */
     private ?string $id = null;
     
     /**
-     * @var string|null $nextSubscriptionId Gets or sets the identifier of the next subscription.
+     * @var string|null $nextSubscriptionId The identifier of the next subscription, if the detail relates to a subscription.
     */
     private ?string $nextSubscriptionId = null;
     
@@ -48,17 +48,17 @@ class PaymentDemandDetailView implements Parsable
     private ?int $quantity = null;
     
     /**
-     * @var string|null $subscriberId Gets or sets the identifier of the subscriber.
+     * @var string|null $subscriberId The identifier of the subscriber.
     */
     private ?string $subscriberId = null;
     
     /**
-     * @var string|null $subscriptionId Gets or sets the identifier of the subscription.
+     * @var string|null $subscriptionId The identifier of the subscription.
     */
     private ?string $subscriptionId = null;
     
     /**
-     * @var array<ProductTaxDetailView>|null $taxDetails Gets or sets the tax details.
+     * @var array<ProductTaxDetailView>|null $taxDetails The tax details.
     */
     private ?array $taxDetails = null;
     
@@ -80,7 +80,7 @@ class PaymentDemandDetailView implements Parsable
     }
 
     /**
-     * Gets the currency property value. Gets or sets the currency.
+     * Gets the currency property value. The currency.
      * @return string|null
     */
     public function getCurrency(): ?string {
@@ -108,7 +108,7 @@ class PaymentDemandDetailView implements Parsable
     }
 
     /**
-     * Gets the id property value. Gets or sets the identifier.
+     * Gets the id property value. The identifier.
      * @return string|null
     */
     public function getId(): ?string {
@@ -116,7 +116,7 @@ class PaymentDemandDetailView implements Parsable
     }
 
     /**
-     * Gets the nextSubscriptionId property value. Gets or sets the identifier of the next subscription.
+     * Gets the nextSubscriptionId property value. The identifier of the next subscription, if the detail relates to a subscription.
      * @return string|null
     */
     public function getNextSubscriptionId(): ?string {
@@ -148,7 +148,7 @@ class PaymentDemandDetailView implements Parsable
     }
 
     /**
-     * Gets the subscriberId property value. Gets or sets the identifier of the subscriber.
+     * Gets the subscriberId property value. The identifier of the subscriber.
      * @return string|null
     */
     public function getSubscriberId(): ?string {
@@ -156,7 +156,7 @@ class PaymentDemandDetailView implements Parsable
     }
 
     /**
-     * Gets the subscriptionId property value. Gets or sets the identifier of the subscription.
+     * Gets the subscriptionId property value. The identifier of the subscription.
      * @return string|null
     */
     public function getSubscriptionId(): ?string {
@@ -164,7 +164,7 @@ class PaymentDemandDetailView implements Parsable
     }
 
     /**
-     * Gets the taxDetails property value. Gets or sets the tax details.
+     * Gets the taxDetails property value. The tax details.
      * @return array<ProductTaxDetailView>|null
     */
     public function getTaxDetails(): ?array {
@@ -197,7 +197,7 @@ class PaymentDemandDetailView implements Parsable
     }
 
     /**
-     * Sets the currency property value. Gets or sets the currency.
+     * Sets the currency property value. The currency.
      * @param string|null $value Value to set for the currency property.
     */
     public function setCurrency(?string $value): void {
@@ -205,7 +205,7 @@ class PaymentDemandDetailView implements Parsable
     }
 
     /**
-     * Sets the id property value. Gets or sets the identifier.
+     * Sets the id property value. The identifier.
      * @param string|null $value Value to set for the id property.
     */
     public function setId(?string $value): void {
@@ -213,7 +213,7 @@ class PaymentDemandDetailView implements Parsable
     }
 
     /**
-     * Sets the nextSubscriptionId property value. Gets or sets the identifier of the next subscription.
+     * Sets the nextSubscriptionId property value. The identifier of the next subscription, if the detail relates to a subscription.
      * @param string|null $value Value to set for the nextSubscriptionId property.
     */
     public function setNextSubscriptionId(?string $value): void {
@@ -245,7 +245,7 @@ class PaymentDemandDetailView implements Parsable
     }
 
     /**
-     * Sets the subscriberId property value. Gets or sets the identifier of the subscriber.
+     * Sets the subscriberId property value. The identifier of the subscriber.
      * @param string|null $value Value to set for the subscriberId property.
     */
     public function setSubscriberId(?string $value): void {
@@ -253,7 +253,7 @@ class PaymentDemandDetailView implements Parsable
     }
 
     /**
-     * Sets the subscriptionId property value. Gets or sets the identifier of the subscription.
+     * Sets the subscriptionId property value. The identifier of the subscription.
      * @param string|null $value Value to set for the subscriptionId property.
     */
     public function setSubscriptionId(?string $value): void {
@@ -261,7 +261,7 @@ class PaymentDemandDetailView implements Parsable
     }
 
     /**
-     * Sets the taxDetails property value. Gets or sets the tax details.
+     * Sets the taxDetails property value. The tax details.
      * @param array<ProductTaxDetailView>|null $value Value to set for the taxDetails property.
     */
     public function setTaxDetails(?array $value): void {

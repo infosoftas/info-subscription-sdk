@@ -23,6 +23,8 @@ namespace Info.Subscription.Dotnet.Models
         public Guid? OrderId { get; set; }
         /// <summary>Gets or sets OrganizationId identifier.</summary>
         public Guid? OrganizationId { get; set; }
+        /// <summary>The payment demand identity reserved by this schedule; absent on legacy schedules.</summary>
+        public Guid? PaymentDemandId { get; set; }
         /// <summary>Gets or sets the payment method</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -70,6 +72,7 @@ namespace Info.Subscription.Dotnet.Models
                 { "id", n => { Id = n.GetGuidValue(); } },
                 { "orderId", n => { OrderId = n.GetGuidValue(); } },
                 { "organizationId", n => { OrganizationId = n.GetGuidValue(); } },
+                { "paymentDemandId", n => { PaymentDemandId = n.GetGuidValue(); } },
                 { "paymentMethod", n => { PaymentMethod = n.GetStringValue(); } },
                 { "paymentMethodType", n => { PaymentMethodType = n.GetStringValue(); } },
                 { "preliminaryDemandId", n => { PreliminaryDemandId = n.GetGuidValue(); } },
@@ -90,6 +93,7 @@ namespace Info.Subscription.Dotnet.Models
             writer.WriteGuidValue("id", Id);
             writer.WriteGuidValue("orderId", OrderId);
             writer.WriteGuidValue("organizationId", OrganizationId);
+            writer.WriteGuidValue("paymentDemandId", PaymentDemandId);
             writer.WriteStringValue("paymentMethod", PaymentMethod);
             writer.WriteStringValue("paymentMethodType", PaymentMethodType);
             writer.WriteGuidValue("preliminaryDemandId", PreliminaryDemandId);

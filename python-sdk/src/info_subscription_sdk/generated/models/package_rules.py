@@ -6,7 +6,6 @@ class PackageRules(str, Enum):
     FixedPrice = "FixedPrice",
     DiscountPercent = "DiscountPercent",
     DiscountAmount = "DiscountAmount",
-    DiscountPercentForNumberOfProducts = "DiscountPercentForNumberOfProducts",
     AutomaticStop = "AutomaticStop",
     AllowPriceOverride = "AllowPriceOverride",
 

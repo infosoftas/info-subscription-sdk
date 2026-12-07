@@ -23362,102 +23362,6 @@
         }
       }
     },
-    "/pricetype": {
-      "get": {
-        "tags": [
-          "PriceType"
-        ],
-        "summary": "Get all price types.",
-        "parameters": [
-          {
-            "$ref": "#/components/parameters/S4-TenantId"
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "A collection of <a href=\"#model-PriceTypeView\">PriceTypeView</a> objects.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "array",
-                  "items": {
-                    "$ref": "#/components/schemas/PriceTypeView"
-                  }
-                }
-              }
-            }
-          },
-          "401": {
-            "description": "Unauthorized"
-          },
-          "403": {
-            "description": "Forbidden"
-          },
-          "default": {
-            "description": "Default empty response"
-          }
-        }
-      }
-    },
-    "/pricetype/{id}": {
-      "get": {
-        "tags": [
-          "PriceType"
-        ],
-        "summary": "Gets a PriceType.",
-        "description": "Gets a specific PriceType based on its Id.",
-        "operationId": "GetPriceType",
-        "parameters": [
-          {
-            "name": "id",
-            "in": "path",
-            "description": "The identifier of the price type.",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "format": "uuid"
-            }
-          },
-          {
-            "$ref": "#/components/parameters/S4-TenantId"
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "A single <a href=\"#model-PriceTypeView\">PriceTypeView</a> instance.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/PriceTypeView"
-                }
-              }
-            }
-          },
-          "404": {
-            "description": "No PriceType was found with the given Id."
-          },
-          "401": {
-            "description": "Unauthorized"
-          },
-          "403": {
-            "description": "Forbidden"
-          },
-          "400": {
-            "description": "Invalid request, check your input parameters.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ValidationResultModel"
-                }
-              }
-            }
-          },
-          "default": {
-            "description": "Default empty response"
-          }
-        }
-      }
-    },
     "/paymentrequests/account/processed/{id}": {
       "get": {
         "tags": [
@@ -24582,7 +24486,7 @@
           "ProductPrice"
         ],
         "summary": "Creates a new Price for a Product.",
-        "description": "This will add a new default price for a given type/frequency combination.\n\n\nDefault prices are used when packages does not define price overrides.",
+        "description": "This adds a new default price for a billing-frequency/edition combination.\n\n\nDefault prices are used when packages does not define price overrides.",
         "parameters": [
           {
             "name": "id",
@@ -33292,6 +33196,9 @@
           }
         ],
         "responses": {
+          "204": {
+            "description": "The account has been deleted."
+          },
           "default": {
             "description": "Error",
             "content": {
@@ -33308,9 +33215,6 @@
                 }
               }
             }
-          },
-          "204": {
-            "description": "The account has been deleted."
           },
           "401": {
             "description": "Unauthorized"
@@ -34407,6 +34311,11 @@
           },
           "agreementDeactivationBehaviour": {
             "$ref": "#/components/schemas/AgreementDeactivationBehaviour"
+          },
+          "timeZone": {
+            "type": "string",
+            "description": "An optional time zone identifier (IANA, e.g. \"Europe/Oslo\", or Windows) used when validating the initial charge due date against \"today\".\nNorwegian time is used when not set.",
+            "nullable": true
           }
         },
         "additionalProperties": false,
@@ -34484,6 +34393,91 @@
         },
         "additionalProperties": false,
         "description": "The create source command"
+      },
+      "AccountTransactionView": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "The identifier of the transaction.",
+            "format": "uuid"
+          },
+          "amount": {
+            "type": "number",
+            "description": "The amount.",
+            "format": "double"
+          },
+          "quantity": {
+            "type": "integer",
+            "description": "Gets or sets the quantity that the amount covers.",
+            "format": "int32"
+          },
+          "unitPrice": {
+            "type": "number",
+            "description": "Gets or sets the price per unit.",
+            "format": "double"
+          },
+          "accountingTime": {
+            "type": "string",
+            "description": "The accounting time of the transaction (i.e. when is it effective from).",
+            "format": "date-time"
+          },
+          "paymentDemandId": {
+            "type": "string",
+            "description": "Gets or sets the identifier of the payment demand that caused this transaction (if a demand was involved).",
+            "format": "uuid",
+            "nullable": true
+          },
+          "invoiceId": {
+            "type": "string",
+            "description": "Gets or sets the identifier of the invoice (if a demand and invoice was involved).",
+            "format": "uuid",
+            "nullable": true
+          },
+          "invoiceNumber": {
+            "type": "integer",
+            "description": "The invoice number if it exists (if a demand and invoice was involved).",
+            "format": "int64",
+            "nullable": true
+          },
+          "paymentId": {
+            "type": "string",
+            "description": "The optional identifier of the payment that caused this transaction (if a payment was involved).",
+            "format": "uuid",
+            "nullable": true
+          },
+          "startTime": {
+            "type": "string",
+            "description": "The start time for the period this transaction covers (if any!).",
+            "format": "date-time",
+            "nullable": true
+          },
+          "endTime": {
+            "type": "string",
+            "description": "The end time for the period this transaction covers (if any!).",
+            "format": "date-time",
+            "nullable": true
+          },
+          "description": {
+            "type": "string",
+            "description": "An optional text description for the transaction.",
+            "nullable": true
+          },
+          "currency": {
+            "type": "string",
+            "description": "Gets or sets the currency.",
+            "nullable": true
+          },
+          "taxDetails": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ProductTaxDetailView"
+            },
+            "description": "Gets or sets the tax details."
+          }
+        },
+        "additionalProperties": false,
+        "description": "Common base for transactions (charges and allowances) on a billing account."
       },
       "AccountType": {
         "enum": [
@@ -34792,10 +34786,15 @@
               },
               {
                 "$ref": "#/components/schemas/EventCampaign"
+              },
+              {
+                "enum": [
+                  null
+                ],
+                "nullable": true
               }
             ],
-            "description": "Gets or sets the campaign.",
-            "nullable": true
+            "description": "Gets or sets the campaign."
           },
           "currency": {
             "type": "string",
@@ -38135,6 +38134,12 @@
             "format": "uuid",
             "nullable": true
           },
+          "paymentDemandId": {
+            "type": "string",
+            "description": "The payment demand identity reserved by this schedule; absent on legacy schedules.",
+            "format": "uuid",
+            "nullable": true
+          },
           "organizationId": {
             "type": "string",
             "description": "Gets or sets OrganizationId identifier.",
@@ -38556,10 +38561,15 @@
               },
               {
                 "$ref": "#/components/schemas/Infosoft.S4.Billing.Contracts.Api.Settlement.PercentOfDemandPolicy"
+              },
+              {
+                "enum": [
+                  null
+                ],
+                "nullable": true
               }
             ],
-            "description": "The settlement policy if configured (defaults to 100% if not defined).",
-            "nullable": true
+            "description": "The settlement policy if configured (defaults to 100% if not defined)."
           },
           "cancellationProrationPolicyId": {
             "type": "string",
@@ -38603,10 +38613,15 @@
               },
               {
                 "$ref": "#/components/schemas/Infosoft.S4.Billing.Contracts.Api.Settlement.PercentOfDemandPolicy"
+              },
+              {
+                "enum": [
+                  null
+                ],
+                "nullable": true
               }
             ],
-            "description": "An optional settlement policy. If omitted the default will be used.",
-            "nullable": true
+            "description": "An optional settlement policy. If omitted the default will be used."
           },
           "reminderPolicy": {
             "$ref": "#/components/schemas/ReminderPolicy"
@@ -40128,6 +40143,114 @@
         "type": "string",
         "description": "Gets the payment methods."
       },
+      "Infosoft.S4.Api.DataContracts.V1.SubscriptionPlanDraft": {
+        "required": [
+          "currency",
+          "name"
+        ],
+        "type": "object",
+        "properties": {
+          "name": {
+            "maxLength": 200,
+            "minLength": 0,
+            "type": "string",
+            "description": "Display name of the plan."
+          },
+          "price": {
+            "type": "number",
+            "description": "Price of the plan including tax.",
+            "format": "double"
+          },
+          "billingFrequencyId": {
+            "type": "integer",
+            "description": "Identifier of the billing frequency.",
+            "format": "int32"
+          },
+          "numberOfEditions": {
+            "type": "integer",
+            "description": "Number of editions.",
+            "format": "int32",
+            "nullable": true
+          },
+          "billingPlanId": {
+            "type": "string",
+            "description": "Identifier of the billing plan.",
+            "format": "uuid"
+          },
+          "currency": {
+            "minLength": 1,
+            "type": "string",
+            "description": "ISO 4217 currency code."
+          },
+          "description": {
+            "maxLength": 200,
+            "minLength": 0,
+            "type": "string",
+            "description": "Description of the plan.",
+            "nullable": true
+          },
+          "units": {
+            "type": "integer",
+            "description": "Number of units.",
+            "format": "int32",
+            "nullable": true
+          },
+          "automaticStop": {
+            "type": "boolean",
+            "description": "When true the subscription is automatically stopped after the initial term."
+          },
+          "productItems": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PlanProduct"
+            },
+            "description": "Product items with quantities and optional unit prices.",
+            "nullable": true
+          },
+          "packageChain": {
+            "$ref": "#/components/schemas/SubscriptionPlanDraftChain"
+          },
+          "initialTermType": {
+            "type": "integer",
+            "description": "Initial term type identifier.",
+            "format": "int32",
+            "nullable": true
+          },
+          "initialTermValue": {
+            "type": "string",
+            "description": "Initial term value.",
+            "nullable": true
+          },
+          "initialTermPrice": {
+            "type": "number",
+            "description": "Price for the initial term.",
+            "format": "double",
+            "nullable": true
+          },
+          "additionalProducts": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SubscriptionPlanDraftAdditionalProduct"
+            },
+            "description": "Additional products included in this plan."
+          },
+          "permanentDiscount": {
+            "$ref": "#/components/schemas/Infosoft.S4.Subscriptions.Contracts.PermanentDiscount"
+          },
+          "renewalName": {
+            "type": "string",
+            "description": "Display name of the package used after renewal.",
+            "nullable": true
+          },
+          "renewalDescription": {
+            "type": "string",
+            "description": "Description of the package used after renewal.",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false,
+        "description": "An inline subscription plan definition to be created during order processing."
+      },
       "Infosoft.S4.AvtaleGiro.Contracts.PostalAddress": {
         "type": "object",
         "properties": {
@@ -40152,82 +40275,19 @@
       },
       "Infosoft.S4.Billing.Contracts.Api.Allowance": {
         "type": "object",
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/AccountTransactionView"
+          }
+        ],
         "properties": {
-          "id": {
-            "type": "string",
-            "description": "The identifier of the charge.",
-            "format": "uuid"
-          },
-          "amount": {
-            "type": "number",
-            "description": "The amount.",
-            "format": "double"
-          },
-          "accountingTime": {
-            "type": "string",
-            "description": "The accounting time of the transaction (i.e. when is it effective from).",
-            "format": "date-time"
-          },
-          "paymentDemandId": {
-            "type": "string",
-            "description": "Gets or sets the identifier of the payment demand that caused this transaction (if a demand was involved).",
-            "format": "uuid",
-            "nullable": true
-          },
-          "invoiceId": {
-            "type": "string",
-            "description": "Gets or sets the identifier of the invoice (if a demand and invoice was involved).",
-            "format": "uuid",
-            "nullable": true
-          },
-          "invoiceNumber": {
-            "type": "integer",
-            "description": "The invoice number if it exists (if a demand and invoice was involved).",
-            "format": "int64",
-            "nullable": true
-          },
-          "paymentId": {
-            "type": "string",
-            "description": "The optional identifier of the payment that caused this transaction (if a payment was involved).",
-            "format": "uuid",
-            "nullable": true
-          },
           "transactionType": {
             "$ref": "#/components/schemas/AllowanceType"
-          },
-          "startTime": {
-            "type": "string",
-            "description": "The start time for the period this charge covers (if any!).",
-            "format": "date-time",
-            "nullable": true
-          },
-          "endTime": {
-            "type": "string",
-            "description": "The end time for the period this charge covers (if any!).",
-            "format": "date-time",
-            "nullable": true
-          },
-          "description": {
-            "type": "string",
-            "description": "An optional text description for the transaction.",
-            "nullable": true
-          },
-          "currency": {
-            "type": "string",
-            "description": "Gets or sets the currency.",
-            "nullable": true
           },
           "includedInLedger": {
             "type": "boolean",
             "description": "A value indicating whether the allowance was included in ledger from before.",
             "example": "\r\n            Given a PaymentDemand for a Subscription costing 100 USD, and an Allowance of 10 USD where the Allowance IS marked as included in the ledger, the total demand amount is 90 USD,\r\n            And the ledger will be updated with an entry of 100 USD.\r\n            \r\n            Had the Allowance been marked as NOT included, the ledger would have been updated with 90 USD (same as the demand total in this case).\r\n            "
-          },
-          "taxDetails": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/ProductTaxDetailView"
-            },
-            "description": "Gets or sets the tax details."
           }
         },
         "additionalProperties": false,
@@ -40235,82 +40295,19 @@
       },
       "Infosoft.S4.Billing.Contracts.Api.Charge": {
         "type": "object",
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/AccountTransactionView"
+          }
+        ],
         "properties": {
-          "id": {
-            "type": "string",
-            "description": "The identifier of the charge.",
-            "format": "uuid"
-          },
-          "amount": {
-            "type": "number",
-            "description": "The amount.",
-            "format": "double"
-          },
-          "accountingTime": {
-            "type": "string",
-            "description": "The accounting time of the transaction (i.e. when is it effective from).",
-            "format": "date-time"
-          },
-          "paymentDemandId": {
-            "type": "string",
-            "description": "Gets or sets the identifier of the payment demand that caused this transaction (if a demand was involved).",
-            "format": "uuid",
-            "nullable": true
-          },
-          "invoiceId": {
-            "type": "string",
-            "description": "Gets or sets the identifier of the invoice (if a demand and invoice was involved).",
-            "format": "uuid",
-            "nullable": true
-          },
-          "invoiceNumber": {
-            "type": "integer",
-            "description": "The invoice number if it exists (if a demand and invoice was involved).",
-            "format": "int64",
-            "nullable": true
-          },
-          "paymentId": {
-            "type": "string",
-            "description": "The optional identifier of the payment that caused this transaction (if a payment was involved).",
-            "format": "uuid",
-            "nullable": true
-          },
           "transactionType": {
             "$ref": "#/components/schemas/ChargeType"
-          },
-          "startTime": {
-            "type": "string",
-            "description": "The start time for the period this charge covers (if any!).",
-            "format": "date-time",
-            "nullable": true
-          },
-          "endTime": {
-            "type": "string",
-            "description": "The end time for the period this charge covers (if any!).",
-            "format": "date-time",
-            "nullable": true
-          },
-          "description": {
-            "type": "string",
-            "description": "An optional text description for the transaction.",
-            "nullable": true
-          },
-          "currency": {
-            "type": "string",
-            "description": "Gets or sets the currency.",
-            "nullable": true
           },
           "includedInLedger": {
             "type": "boolean",
             "description": "A value indicating whether the charge was included in ledger from before.",
             "example": "\r\n            Given a PaymentDemand for a Subscription costing 100 USD, and a Charge of 10 USD where the Charge IS marked as included in the ledger, the total demand amount is 110USD,\r\n            And the ledger will be updated with an entry of 100 USD.\r\n            \r\n            Had the charge been marked as NOT included, the ledger would have been updated with 110 USD (same as the demand total in this case).\r\n            "
-          },
-          "taxDetails": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/ProductTaxDetailView"
-            },
-            "description": "Gets or sets the tax details."
           }
         },
         "additionalProperties": false,
@@ -40491,7 +40488,7 @@
         "additionalProperties": false,
         "description": "An account."
       },
-      "Infosoft.S4.EventNotification.Contracts.Integration.EventData.Invoices.Invoice": {
+      "Infosoft.S4.EventNotification.Contracts.Events.Integration.EventData.Invoices.Invoice": {
         "type": "object",
         "properties": {
           "id": {
@@ -40524,7 +40521,7 @@
         "additionalProperties": false,
         "description": "An invoice."
       },
-      "Infosoft.S4.EventNotification.Contracts.Integration.EventData.Subscriptions.Subscription": {
+      "Infosoft.S4.EventNotification.Contracts.Events.Integration.EventData.Subscriptions.Subscription": {
         "type": "object",
         "properties": {
           "subscriberId": {
@@ -40546,7 +40543,7 @@
         "additionalProperties": false,
         "description": "Common base data needed for all Subscription related events (i.e. stuff generated by the subscription service)"
       },
-      "Infosoft.S4.EventNotification.Contracts.Integration.EventData.Users.EmailDomainAuthorization": {
+      "Infosoft.S4.EventNotification.Contracts.Events.Integration.EventData.Users.EmailDomainAuthorization": {
         "type": "object",
         "properties": {
           "domainName": {
@@ -40567,7 +40564,7 @@
         "additionalProperties": false,
         "description": "The email domain authorization."
       },
-      "Infosoft.S4.EventNotification.Contracts.Integration.EventData.Users.UserAuthorization": {
+      "Infosoft.S4.EventNotification.Contracts.Events.Integration.EventData.Users.UserAuthorization": {
         "type": "object",
         "properties": {
           "subscriberAccountId": {
@@ -40686,7 +40683,7 @@
           },
           "paymentId": {
             "type": "string",
-            "description": "Identifier for the payment.",
+            "description": "Identifier reserved for the payment in PaymentService. Not guaranteed to exist: it is only present when supplied\nby the caller, or once the Mollie payment has transitioned to paid — `PaymentPaid` and\n`MandateInitialPaymentPaid` events assign one if none was assigned previously. Events raised before\nthe payment is paid, and events persisted before this behaviour was introduced, may carry `null`.\nEven when assigned, a matching PaymentService payment only exists if a payment was actually created there\n(e.g. not when the accounting lacks usable invoice-matching data).",
             "format": "uuid",
             "nullable": true
           }
@@ -40822,6 +40819,9 @@
               "$ref": "#/components/schemas/Infosoft.S4.Mollie.Contracts.Refund"
             },
             "description": "Refunds on this payment, if any."
+          },
+          "accounting": {
+            "$ref": "#/components/schemas/Infosoft.S4.Mollie.Contracts.Accounting"
           }
         },
         "additionalProperties": false,
@@ -41853,7 +41853,7 @@
             "nullable": true
           },
           "plan": {
-            "$ref": "#/components/schemas/SubscriptionPackageDraft"
+            "$ref": "#/components/schemas/Infosoft.S4.Subscriptions.Contracts.SubscriptionPlanDraft"
           }
         },
         "additionalProperties": false,
@@ -41899,6 +41899,113 @@
         },
         "additionalProperties": false,
         "description": "A subscription package product view."
+      },
+      "Infosoft.S4.Subscriptions.Contracts.SubscriptionPlanDraft": {
+        "required": [
+          "currency",
+          "name"
+        ],
+        "type": "object",
+        "properties": {
+          "productItems": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PlanProduct"
+            },
+            "description": "Gets or sets the product items with quantities and unit prices."
+          },
+          "name": {
+            "maxLength": 200,
+            "minLength": 0,
+            "type": "string",
+            "description": "Gets or sets the name."
+          },
+          "price": {
+            "type": "number",
+            "description": "Gets or sets the price.",
+            "format": "double"
+          },
+          "billingFrequencyId": {
+            "type": "integer",
+            "description": "Gets or sets the identifier of the billing frequency.",
+            "format": "int32"
+          },
+          "numberOfEditions": {
+            "type": "integer",
+            "description": "Gets or sets the number of editions.",
+            "format": "int32",
+            "nullable": true
+          },
+          "billingPlanId": {
+            "type": "string",
+            "description": "Gets or sets the identifier of the billing plan.",
+            "format": "uuid"
+          },
+          "currency": {
+            "minLength": 1,
+            "type": "string",
+            "description": "Gets or sets the currency."
+          },
+          "description": {
+            "maxLength": 200,
+            "minLength": 0,
+            "type": "string",
+            "description": "Gets or sets the description.",
+            "nullable": true
+          },
+          "units": {
+            "type": "integer",
+            "description": "Gets or sets the units.",
+            "format": "int32",
+            "nullable": true
+          },
+          "packageChain": {
+            "$ref": "#/components/schemas/SubscriptionPackageChainCreate"
+          },
+          "initialTermType": {
+            "type": "integer",
+            "description": "Gets or sets the type of the initial term.",
+            "format": "int32",
+            "nullable": true
+          },
+          "initialTermValue": {
+            "type": "string",
+            "description": "Gets or sets the initial term value.",
+            "nullable": true
+          },
+          "initialTermPrice": {
+            "type": "number",
+            "description": "Gets or sets the initial term price.",
+            "format": "double",
+            "nullable": true
+          },
+          "automaticStop": {
+            "type": "boolean",
+            "description": "Gets or sets a value indicating whether the automatic stop."
+          },
+          "additionalProducts": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Infosoft.S4.Subscriptions.Contracts.AdditionalProduct"
+            },
+            "description": "Gets or sets a included additional products."
+          },
+          "permanentDiscount": {
+            "$ref": "#/components/schemas/Infosoft.S4.Subscriptions.Contracts.PermanentDiscount"
+          },
+          "renewalName": {
+            "type": "string",
+            "description": "Gets or sets the name of the package to be used after renewal.",
+            "nullable": true
+          },
+          "renewalDescription": {
+            "type": "string",
+            "description": "Gets or sets the description of the package to be used after renewal.",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false,
+        "description": "A subscription plan draft."
       },
       "Infosoft.S4.Vipps.Contracts.Accounting": {
         "type": "object",
@@ -41970,6 +42077,11 @@
           },
           "agreementDeactivationBehaviour": {
             "$ref": "#/components/schemas/AgreementDeactivationBehaviour"
+          },
+          "timeZone": {
+            "type": "string",
+            "description": "An optional time zone identifier (IANA, e.g. \"Europe/Oslo\", or Windows) used when validating the initial charge due date against \"today\".\nWhen omitted the existing time zone of the account is kept, an empty value clears it.",
+            "nullable": true
           }
         },
         "additionalProperties": false,
@@ -42007,10 +42119,15 @@
               },
               {
                 "$ref": "#/components/schemas/EventCampaign"
+              },
+              {
+                "enum": [
+                  null
+                ],
+                "nullable": true
               }
             ],
-            "description": "An optional campaign for the agreement to start on.",
-            "nullable": true
+            "description": "An optional campaign for the agreement to start on."
           },
           "pricing": {
             "$ref": "#/components/schemas/Infosoft.S4.Vipps.Contracts.Price"
@@ -42201,6 +42318,12 @@
             "type": "string",
             "description": "An optional Charge Id, if given will replace the charge identifier generated automatically.",
             "format": "uuid",
+            "nullable": true
+          },
+          "dueDate": {
+            "type": "string",
+            "description": "An optional due date for the initial charge, i.e. when the reserved charge is expected to be captured (typically the subscription start).",
+            "format": "date-time",
             "nullable": true
           }
         },
@@ -43315,9 +43438,13 @@
         "properties": {
           "maxPollingTimeout": {
             "maximum": 60000,
-            "minimum": 10,
+            "minimum": 0,
             "type": "integer",
-            "description": "The maximum wait/polling timeout, in milliseconds before the API will no longer wait and produce a synchronous result. Set to 0 or negative to disable polling entirely.\n            \n             The system max timeout takes precedence over this setting.\n             The completion process may timeout before this setting is reached.\n             The max timeout is currently aproximately 60 seconds, but is subject to change.\n             Waiting for this long is NOT recommended.",
+            "not": {
+              "maximum": 9,
+              "minimum": 1
+            },
+            "description": "The maximum wait/polling timeout in milliseconds. Set to 0 to disable polling, or use a value from 10 to 60000 inclusive.\n            \n             The system max timeout takes precedence over this setting.\n             The completion process may timeout before this setting is reached.\n             The max timeout is currently aproximately 60 seconds, but is subject to change.\n             Waiting for this long is NOT recommended.",
             "format": "int32",
             "default": 30000
           }
@@ -44190,7 +44317,6 @@
           "FixedPrice",
           "DiscountPercent",
           "DiscountAmount",
-          "DiscountPercentForNumberOfProducts",
           "AutomaticStop",
           "AllowPriceOverride"
         ],
@@ -44596,16 +44722,16 @@
           },
           "currency": {
             "type": "string",
-            "description": "Gets or sets the currency."
+            "description": "The currency."
           },
           "id": {
             "type": "string",
-            "description": "Gets or sets the identifier.",
+            "description": "The identifier.",
             "format": "uuid"
           },
           "nextSubscriptionId": {
             "type": "string",
-            "description": "Gets or sets the identifier of the next subscription.",
+            "description": "The identifier of the next subscription, if the detail relates to a subscription.",
             "format": "uuid",
             "nullable": true
           },
@@ -44620,12 +44746,12 @@
           },
           "subscriberId": {
             "type": "string",
-            "description": "Gets or sets the identifier of the subscriber.",
+            "description": "The identifier of the subscriber.",
             "format": "uuid"
           },
           "subscriptionId": {
             "type": "string",
-            "description": "Gets or sets the identifier of the subscription.",
+            "description": "The identifier of the subscription.",
             "format": "uuid",
             "nullable": true
           },
@@ -44639,7 +44765,7 @@
             "items": {
               "$ref": "#/components/schemas/ProductTaxDetailView"
             },
-            "description": "Gets or sets the tax details."
+            "description": "The tax details."
           }
         },
         "additionalProperties": false,
@@ -44785,7 +44911,7 @@
           },
           "price": {
             "type": "number",
-            "description": "The total price/amount of the line (NOT the unit price).",
+            "description": "The total price/amount of the line (NOT the unit price). When tax details are given, their tax inclusive amounts must add up to this.",
             "format": "double"
           },
           "currency": {
@@ -44794,11 +44920,6 @@
           },
           "period": {
             "$ref": "#/components/schemas/Infosoft.S4.Billing.Contracts.Period"
-          },
-          "quantity": {
-            "type": "integer",
-            "description": "The quantity of the product. If not defined defaults to 1.",
-            "format": "int64"
           },
           "taxDetails": {
             "type": "array",
@@ -45561,7 +45682,7 @@
           },
           "paymentId": {
             "type": "string",
-            "description": "The identifier of the INFO-Subscription payment, if not set a new one will be generated.",
+            "description": "MollieService's own internal payment/aggregate identifier, used for idempotency. If not\nset, a new one is generated. This is NOT the INFO-Subscription (PaymentService) payment\nidentifier — that identity is controlled independently via Infosoft.S4.Mollie.Contracts.Accounting.PaymentId.",
             "format": "uuid",
             "nullable": true
           }
@@ -45717,6 +45838,21 @@
       },
       "PlanProduct": {
         "type": "object",
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/PlanProductBase"
+          }
+        ],
+        "properties": {
+          "unitPrice": {
+            "$ref": "#/components/schemas/Price"
+          }
+        },
+        "additionalProperties": false,
+        "description": "Specifies a product with quantity and optional unit price for a subscription plan."
+      },
+      "PlanProductBase": {
+        "type": "object",
         "properties": {
           "productId": {
             "type": "string",
@@ -45727,13 +45863,10 @@
             "type": "integer",
             "description": "Gets or sets the quantity.",
             "format": "int64"
-          },
-          "unitPrice": {
-            "$ref": "#/components/schemas/Price"
           }
         },
         "additionalProperties": false,
-        "description": "Specifies a product with quantity and optional unit price for a subscription plan."
+        "description": "Specifies the base properties for a product with quantity for a subscription plan."
       },
       "PlanProductView": {
         "type": "object",
@@ -45768,7 +45901,7 @@
             "nullable": true
           },
           "plan": {
-            "$ref": "#/components/schemas/SubscriptionPlanDraft"
+            "$ref": "#/components/schemas/Infosoft.S4.Api.DataContracts.V1.SubscriptionPlanDraft"
           }
         },
         "additionalProperties": false,
@@ -46219,26 +46352,6 @@
         "type": "string",
         "description": "Indicates the price type used for Vipps Agreements. Maps to the corresponding Vipps price types."
       },
-      "PriceTypeView": {
-        "type": "object",
-        "properties": {
-          "id": {
-            "type": "string",
-            "description": "Gets or sets the identifier.",
-            "format": "uuid"
-          },
-          "name": {
-            "type": "string",
-            "description": "Gets or sets the name."
-          },
-          "subscribable": {
-            "type": "boolean",
-            "description": "Gets or sets a value indicating whether this instance is subscribable."
-          }
-        },
-        "additionalProperties": false,
-        "description": "A price type view."
-      },
       "ProblemDetails": {
         "type": "object",
         "properties": {
@@ -46567,11 +46680,6 @@
             "format": "date-time",
             "nullable": true
           },
-          "priceTypeId": {
-            "type": "string",
-            "description": "Gets or sets the identifier of the price type.",
-            "format": "uuid"
-          },
           "price": {
             "type": "number",
             "description": "Gets or sets the price.",
@@ -46697,11 +46805,6 @@
             "format": "int32",
             "nullable": true
           },
-          "priceTypeId": {
-            "type": "string",
-            "description": "Gets or sets the identifier of the price type.",
-            "format": "uuid"
-          },
           "price": {
             "type": "number",
             "description": "Gets or sets the price.",
@@ -46750,11 +46853,6 @@
             "description": "Gets or sets the number of editions.",
             "format": "int32",
             "nullable": true
-          },
-          "priceTypeId": {
-            "type": "string",
-            "description": "Gets or sets the identifier of the pricetype.",
-            "format": "uuid"
           },
           "price": {
             "type": "number",
@@ -46820,7 +46918,7 @@
           },
           "taxableAmount": {
             "type": "number",
-            "description": "Gets total the amount without tax (NOT Unit price).",
+            "description": "Gets the taxable amount (total, without tax) for the line. This is the total for all units, not a per-unit amount.",
             "format": "double"
           },
           "taxPercent": {
@@ -46830,13 +46928,19 @@
           },
           "amount": {
             "type": "number",
-            "description": "The total amount with tax (NOT Unit price).",
+            "description": "The total amount with tax for this tax detail, i.e. for all units combined. Divide by Infosoft.S4.Billing.Contracts.ProductTaxDetail.Quantity\n(or use Infosoft.S4.Billing.Contracts.ProductTaxDetail.UnitPrice) to get the per-unit amount.",
             "format": "double"
           },
           "quantity": {
             "type": "integer",
             "description": "The quantity sold. If not defined defaults to 1.",
             "format": "int64"
+          },
+          "unitPrice": {
+            "type": "number",
+            "description": "Gets the per-unit amount with tax, computed as Infosoft.S4.Billing.Contracts.ProductTaxDetail.Amount divided by Infosoft.S4.Billing.Contracts.ProductTaxDetail.Quantity.\nInfosoft.S4.Billing.Contracts.ProductTaxDetail.Amount is always the total across all units, so this is also correct for legacy data\npersisted before Infosoft.S4.Billing.Contracts.ProductTaxDetail.Quantity was tracked (where it defaults to 1).",
+            "format": "double",
+            "readOnly": true
           }
         },
         "additionalProperties": false,
@@ -46847,29 +46951,34 @@
         "properties": {
           "productId": {
             "type": "string",
-            "description": "Gets the identifier of the product.",
+            "description": "The identifier of the product.",
             "format": "uuid",
             "nullable": true
           },
           "description": {
             "type": "string",
-            "description": "Gets the description.",
+            "description": "The description.",
             "nullable": true
           },
           "taxableAmount": {
             "type": "number",
-            "description": "Gets the amount without taxes.",
+            "description": "The total amount without taxes.",
             "format": "double"
           },
           "taxPercent": {
             "type": "number",
-            "description": "Gets the tax percent.",
+            "description": "The tax percent.",
             "format": "double"
           },
           "amount": {
             "type": "number",
-            "description": "Gets or sets the amount including taxes.",
+            "description": "The total amount including taxes.",
             "format": "double"
+          },
+          "quantity": {
+            "type": "integer",
+            "description": "The quantity sold. If not defined defaults to 1.",
+            "format": "int64"
           }
         },
         "additionalProperties": false,
@@ -49828,114 +49937,6 @@
         "additionalProperties": false,
         "description": "A subscription package chain."
       },
-      "SubscriptionPackageDraft": {
-        "required": [
-          "currency",
-          "name"
-        ],
-        "type": "object",
-        "properties": {
-          "productItems": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/PlanProduct"
-            },
-            "description": "Gets or sets the product items with quantities and unit prices.",
-            "nullable": true
-          },
-          "name": {
-            "maxLength": 200,
-            "minLength": 0,
-            "type": "string",
-            "description": "Gets or sets the name."
-          },
-          "price": {
-            "type": "number",
-            "description": "Gets or sets the price.",
-            "format": "double"
-          },
-          "billingFrequencyId": {
-            "type": "integer",
-            "description": "Gets or sets the identifier of the billing frequency.",
-            "format": "int32"
-          },
-          "numberOfEditions": {
-            "type": "integer",
-            "description": "Gets or sets the number of editions.",
-            "format": "int32",
-            "nullable": true
-          },
-          "billingPlanId": {
-            "type": "string",
-            "description": "Gets or sets the identifier of the billing plan.",
-            "format": "uuid"
-          },
-          "currency": {
-            "minLength": 1,
-            "type": "string",
-            "description": "Gets or sets the currency."
-          },
-          "description": {
-            "maxLength": 200,
-            "minLength": 0,
-            "type": "string",
-            "description": "Gets or sets the description.",
-            "nullable": true
-          },
-          "units": {
-            "type": "integer",
-            "description": "Gets or sets the units.",
-            "format": "int32",
-            "nullable": true
-          },
-          "packageChain": {
-            "$ref": "#/components/schemas/SubscriptionPackageChainCreate"
-          },
-          "initialTermType": {
-            "type": "integer",
-            "description": "Gets or sets the type of the initial term.",
-            "format": "int32",
-            "nullable": true
-          },
-          "initialTermValue": {
-            "type": "string",
-            "description": "Gets or sets the initial term value.",
-            "nullable": true
-          },
-          "initialTermPrice": {
-            "type": "number",
-            "description": "Gets or sets the initial term price.",
-            "format": "double",
-            "nullable": true
-          },
-          "automaticStop": {
-            "type": "boolean",
-            "description": "Gets or sets a value indicating whether the automatic stop."
-          },
-          "additionalProducts": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/Infosoft.S4.Subscriptions.Contracts.AdditionalProduct"
-            },
-            "description": "Gets or sets a included additional products."
-          },
-          "permanentDiscount": {
-            "$ref": "#/components/schemas/Infosoft.S4.Subscriptions.Contracts.PermanentDiscount"
-          },
-          "renewalName": {
-            "type": "string",
-            "description": "Gets or sets the name of the package to be used after renewal.",
-            "nullable": true
-          },
-          "renewalDescription": {
-            "type": "string",
-            "description": "Gets or sets the description of the package to be used after renewal.",
-            "nullable": true
-          }
-        },
-        "additionalProperties": false,
-        "description": "A subscription package draft."
-      },
       "SubscriptionPackageExport": {
         "type": "object",
         "properties": {
@@ -50133,119 +50134,11 @@
             "format": "uuid"
           },
           "plan": {
-            "$ref": "#/components/schemas/SubscriptionPlanDraft"
+            "$ref": "#/components/schemas/Infosoft.S4.Api.DataContracts.V1.SubscriptionPlanDraft"
           }
         },
         "additionalProperties": false,
         "description": "Parameters for creating a new subscription plan."
-      },
-      "SubscriptionPlanDraft": {
-        "required": [
-          "currency",
-          "name"
-        ],
-        "type": "object",
-        "properties": {
-          "name": {
-            "maxLength": 200,
-            "minLength": 0,
-            "type": "string",
-            "description": "Display name of the plan."
-          },
-          "price": {
-            "type": "number",
-            "description": "Price of the plan including tax.",
-            "format": "double"
-          },
-          "billingFrequencyId": {
-            "type": "integer",
-            "description": "Identifier of the billing frequency.",
-            "format": "int32"
-          },
-          "numberOfEditions": {
-            "type": "integer",
-            "description": "Number of editions.",
-            "format": "int32",
-            "nullable": true
-          },
-          "billingPlanId": {
-            "type": "string",
-            "description": "Identifier of the billing plan.",
-            "format": "uuid"
-          },
-          "currency": {
-            "minLength": 1,
-            "type": "string",
-            "description": "ISO 4217 currency code."
-          },
-          "description": {
-            "maxLength": 200,
-            "minLength": 0,
-            "type": "string",
-            "description": "Description of the plan.",
-            "nullable": true
-          },
-          "units": {
-            "type": "integer",
-            "description": "Number of units.",
-            "format": "int32",
-            "nullable": true
-          },
-          "automaticStop": {
-            "type": "boolean",
-            "description": "When true the subscription is automatically stopped after the initial term."
-          },
-          "productItems": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/PlanProduct"
-            },
-            "description": "Product items with quantities and optional unit prices.",
-            "nullable": true
-          },
-          "packageChain": {
-            "$ref": "#/components/schemas/SubscriptionPlanDraftChain"
-          },
-          "initialTermType": {
-            "type": "integer",
-            "description": "Initial term type identifier.",
-            "format": "int32",
-            "nullable": true
-          },
-          "initialTermValue": {
-            "type": "string",
-            "description": "Initial term value.",
-            "nullable": true
-          },
-          "initialTermPrice": {
-            "type": "number",
-            "description": "Price for the initial term.",
-            "format": "double",
-            "nullable": true
-          },
-          "additionalProducts": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/SubscriptionPlanDraftAdditionalProduct"
-            },
-            "description": "Additional products included in this plan."
-          },
-          "permanentDiscount": {
-            "$ref": "#/components/schemas/Infosoft.S4.Subscriptions.Contracts.PermanentDiscount"
-          },
-          "renewalName": {
-            "type": "string",
-            "description": "Display name of the package used after renewal.",
-            "nullable": true
-          },
-          "renewalDescription": {
-            "type": "string",
-            "description": "Description of the package used after renewal.",
-            "nullable": true
-          }
-        },
-        "additionalProperties": false,
-        "description": "An inline subscription plan definition to be created during order processing."
       },
       "SubscriptionPlanDraftAdditionalProduct": {
         "type": "object",
@@ -51966,6 +51859,11 @@
           },
           "agreementDeactivationBehaviour": {
             "$ref": "#/components/schemas/AgreementDeactivationBehaviour"
+          },
+          "timeZone": {
+            "type": "string",
+            "description": "An optional time zone identifier (IANA, e.g. \"Europe/Oslo\", or Windows) used when validating the initial charge due date against \"today\".\nNorwegian time is used when not set.",
+            "nullable": true
           }
         },
         "additionalProperties": false,
@@ -52179,7 +52077,7 @@
         "type": "object",
         "allOf": [
           {
-            "$ref": "#/components/schemas/Infosoft.S4.EventNotification.Contracts.Integration.EventData.Invoices.Invoice"
+            "$ref": "#/components/schemas/Infosoft.S4.EventNotification.Contracts.Events.Integration.EventData.Invoices.Invoice"
           }
         ],
         "properties": {
@@ -52202,7 +52100,7 @@
         "type": "object",
         "allOf": [
           {
-            "$ref": "#/components/schemas/Infosoft.S4.EventNotification.Contracts.Integration.EventData.Users.EmailDomainAuthorization"
+            "$ref": "#/components/schemas/Infosoft.S4.EventNotification.Contracts.Events.Integration.EventData.Users.EmailDomainAuthorization"
           }
         ],
         "additionalProperties": false,
@@ -52213,7 +52111,7 @@
         "type": "object",
         "allOf": [
           {
-            "$ref": "#/components/schemas/Infosoft.S4.EventNotification.Contracts.Integration.EventData.Users.EmailDomainAuthorization"
+            "$ref": "#/components/schemas/Infosoft.S4.EventNotification.Contracts.Events.Integration.EventData.Users.EmailDomainAuthorization"
           }
         ],
         "additionalProperties": false,
@@ -52224,7 +52122,7 @@
         "type": "object",
         "allOf": [
           {
-            "$ref": "#/components/schemas/Infosoft.S4.EventNotification.Contracts.Integration.EventData.Invoices.Invoice"
+            "$ref": "#/components/schemas/Infosoft.S4.EventNotification.Contracts.Events.Integration.EventData.Invoices.Invoice"
           }
         ],
         "properties": {
@@ -52242,7 +52140,7 @@
         "type": "object",
         "allOf": [
           {
-            "$ref": "#/components/schemas/Infosoft.S4.EventNotification.Contracts.Integration.EventData.Invoices.Invoice"
+            "$ref": "#/components/schemas/Infosoft.S4.EventNotification.Contracts.Events.Integration.EventData.Invoices.Invoice"
           }
         ],
         "additionalProperties": false,
@@ -52471,7 +52369,8 @@
           },
           "source": {
             "type": "string",
-            "description": "Source-field for use with external-validation."
+            "description": "Source-field for use with external-validation.",
+            "nullable": true
           }
         },
         "additionalProperties": false,
@@ -52515,7 +52414,8 @@
           },
           "source": {
             "type": "string",
-            "description": "Source-field for use with external-validation."
+            "description": "Source-field for use with external-validation.",
+            "nullable": true
           }
         },
         "additionalProperties": false,
@@ -52556,12 +52456,23 @@
         "additionalProperties": false,
         "description": "Data represeting a subscriber deleted."
       },
+      "Z_EVENT_com.info-subscription.SubscriptionCancellationRemoved": {
+        "title": "com.info-subscription.SubscriptionCancellationRemoved",
+        "type": "object",
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/Infosoft.S4.EventNotification.Contracts.Events.Integration.EventData.Subscriptions.Subscription"
+          }
+        ],
+        "additionalProperties": false,
+        "description": "Indicates that a subscription cancellation has been removed."
+      },
       "Z_EVENT_com.info-subscription.SubscriptionCancelled": {
         "title": "com.info-subscription.SubscriptionCancelled",
         "type": "object",
         "allOf": [
           {
-            "$ref": "#/components/schemas/Infosoft.S4.EventNotification.Contracts.Integration.EventData.Subscriptions.Subscription"
+            "$ref": "#/components/schemas/Infosoft.S4.EventNotification.Contracts.Events.Integration.EventData.Subscriptions.Subscription"
           }
         ],
         "properties": {
@@ -52584,14 +52495,14 @@
           }
         },
         "additionalProperties": false,
-        "description": "Data representing a cancelled subscription"
+        "description": "A subscription cancelled."
       },
       "Z_EVENT_com.info-subscription.SubscriptionCreated": {
         "title": "com.info-subscription.SubscriptionCreated",
         "type": "object",
         "allOf": [
           {
-            "$ref": "#/components/schemas/Infosoft.S4.EventNotification.Contracts.Integration.EventData.Subscriptions.Subscription"
+            "$ref": "#/components/schemas/Infosoft.S4.EventNotification.Contracts.Events.Integration.EventData.Subscriptions.Subscription"
           }
         ],
         "properties": {
@@ -52609,14 +52520,15 @@
         "type": "object",
         "allOf": [
           {
-            "$ref": "#/components/schemas/Infosoft.S4.EventNotification.Contracts.Integration.EventData.Subscriptions.Subscription"
+            "$ref": "#/components/schemas/Infosoft.S4.EventNotification.Contracts.Events.Integration.EventData.Subscriptions.Subscription"
           }
         ],
         "properties": {
           "paymentAgreementId": {
             "type": "string",
             "description": "The identifier of the INFO-Subscription payment agreement associated with the subscription.",
-            "format": "uuid"
+            "format": "uuid",
+            "nullable": true
           }
         },
         "additionalProperties": false,
@@ -52627,9 +52539,19 @@
         "type": "object",
         "allOf": [
           {
-            "$ref": "#/components/schemas/Infosoft.S4.EventNotification.Contracts.Integration.EventData.Users.UserAuthorization"
+            "$ref": "#/components/schemas/Infosoft.S4.EventNotification.Contracts.Events.Integration.EventData.Users.UserAuthorization"
           }
         ],
+        "properties": {
+          "productsGranted": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "description": "A list of the products granted in the authorization (if any)."
+          }
+        },
         "additionalProperties": false,
         "description": "The user authorization granted."
       },
@@ -52638,9 +52560,19 @@
         "type": "object",
         "allOf": [
           {
-            "$ref": "#/components/schemas/Infosoft.S4.EventNotification.Contracts.Integration.EventData.Users.UserAuthorization"
+            "$ref": "#/components/schemas/Infosoft.S4.EventNotification.Contracts.Events.Integration.EventData.Users.UserAuthorization"
           }
         ],
+        "properties": {
+          "productsRevoked": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "description": "A list of the products products revoked (if any)."
+          }
+        },
         "additionalProperties": false,
         "description": "The user authorization revoked."
       }
@@ -52715,10 +52647,16 @@
         "type": "openIdConnect",
         "description": "Open ID Connection Authentication and Authorizaiton for Adb2cIdentityPlatform",
         "openIdConnectUrl": "https://login.microsoftonline.com/7bdcdd56-3ba6-4e6d-a841-db4816d7909d/v2.0/.well-known/openid-configuration"
+      },
+      "Adb2cTfp": {
+        "type": "openIdConnect",
+        "description": "Open ID Connection Authentication and Authorizaiton for Adb2cTfp",
+        "openIdConnectUrl": "https://prodlogins4.b2clogin.com/tfp/7bdcdd56-3ba6-4e6d-a841-db4816d7909d/b2c_1a_v2signintfp/v2.0/.well-known/openid-configuration"
       }
     }
   },
   "security": [
+    { },
     { },
     { }
   ],
@@ -52888,9 +52826,6 @@
     },
     {
       "name": "PreliminaryDemand"
-    },
-    {
-      "name": "PriceType"
     },
     {
       "name": "ProcessedAccountPaymentRequest"

@@ -27,10 +27,6 @@ namespace Info.Subscription.Dotnet.Models
         #pragma warning disable CS1591
         DiscountAmount,
         #pragma warning restore CS1591
-        [EnumMember(Value = "DiscountPercentForNumberOfProducts")]
-        #pragma warning disable CS1591
-        DiscountPercentForNumberOfProducts,
-        #pragma warning restore CS1591
         [EnumMember(Value = "AutomaticStop")]
         #pragma warning disable CS1591
         AutomaticStop,
