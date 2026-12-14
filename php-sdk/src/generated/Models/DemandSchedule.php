@@ -38,6 +38,11 @@ class DemandSchedule implements Parsable
     private ?string $organizationId = null;
     
     /**
+     * @var string|null $paymentDemandId The payment demand identity reserved by this schedule; absent on legacy schedules.
+    */
+    private ?string $paymentDemandId = null;
+    
+    /**
      * @var string|null $paymentMethod Gets or sets the payment method
     */
     private ?string $paymentMethod = null;
@@ -104,6 +109,7 @@ class DemandSchedule implements Parsable
             'id' => fn(ParseNode $n) => $o->setId($n->getStringValue()),
             'orderId' => fn(ParseNode $n) => $o->setOrderId($n->getStringValue()),
             'organizationId' => fn(ParseNode $n) => $o->setOrganizationId($n->getStringValue()),
+            'paymentDemandId' => fn(ParseNode $n) => $o->setPaymentDemandId($n->getStringValue()),
             'paymentMethod' => fn(ParseNode $n) => $o->setPaymentMethod($n->getStringValue()),
             'paymentMethodType' => fn(ParseNode $n) => $o->setPaymentMethodType($n->getStringValue()),
             'preliminaryDemandId' => fn(ParseNode $n) => $o->setPreliminaryDemandId($n->getStringValue()),
@@ -135,6 +141,14 @@ class DemandSchedule implements Parsable
     */
     public function getOrganizationId(): ?string {
         return $this->organizationId;
+    }
+
+    /**
+     * Gets the paymentDemandId property value. The payment demand identity reserved by this schedule; absent on legacy schedules.
+     * @return string|null
+    */
+    public function getPaymentDemandId(): ?string {
+        return $this->paymentDemandId;
     }
 
     /**
@@ -195,6 +209,7 @@ class DemandSchedule implements Parsable
         $writer->writeStringValue('id', $this->getId());
         $writer->writeStringValue('orderId', $this->getOrderId());
         $writer->writeStringValue('organizationId', $this->getOrganizationId());
+        $writer->writeStringValue('paymentDemandId', $this->getPaymentDemandId());
         $writer->writeStringValue('paymentMethod', $this->getPaymentMethod());
         $writer->writeStringValue('paymentMethodType', $this->getPaymentMethodType());
         $writer->writeStringValue('preliminaryDemandId', $this->getPreliminaryDemandId());
@@ -241,6 +256,14 @@ class DemandSchedule implements Parsable
     */
     public function setOrganizationId(?string $value): void {
         $this->organizationId = $value;
+    }
+
+    /**
+     * Sets the paymentDemandId property value. The payment demand identity reserved by this schedule; absent on legacy schedules.
+     * @param string|null $value Value to set for the paymentDemandId property.
+    */
+    public function setPaymentDemandId(?string $value): void {
+        $this->paymentDemandId = $value;
     }
 
     /**

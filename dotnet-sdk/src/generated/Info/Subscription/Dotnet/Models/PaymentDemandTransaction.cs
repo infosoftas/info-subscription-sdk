@@ -38,10 +38,8 @@ namespace Info.Subscription.Dotnet.Models
 #else
         public global::Info.Subscription.Dotnet.Models.Infosoft.S4.Billing.Contracts.Period Period { get; set; }
 #endif
-        /// <summary>The total price/amount of the line (NOT the unit price).</summary>
+        /// <summary>The total price/amount of the line (NOT the unit price). When tax details are given, their tax inclusive amounts must add up to this.</summary>
         public double? Price { get; set; }
-        /// <summary>The quantity of the product. If not defined defaults to 1.</summary>
-        public long? Quantity { get; set; }
         /// <summary>A breakdown of how tax is divided for the transaction.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -72,7 +70,6 @@ namespace Info.Subscription.Dotnet.Models
                 { "description", n => { Description = n.GetStringValue(); } },
                 { "period", n => { Period = n.GetObjectValue<global::Info.Subscription.Dotnet.Models.Infosoft.S4.Billing.Contracts.Period>(global::Info.Subscription.Dotnet.Models.Infosoft.S4.Billing.Contracts.Period.CreateFromDiscriminatorValue); } },
                 { "price", n => { Price = n.GetDoubleValue(); } },
-                { "quantity", n => { Quantity = n.GetLongValue(); } },
                 { "taxDetails", n => { TaxDetails = n.GetCollectionOfObjectValues<global::Info.Subscription.Dotnet.Models.CreateProductTaxDetail>(global::Info.Subscription.Dotnet.Models.CreateProductTaxDetail.CreateFromDiscriminatorValue)?.AsList(); } },
             };
         }
@@ -87,7 +84,6 @@ namespace Info.Subscription.Dotnet.Models
             writer.WriteStringValue("description", Description);
             writer.WriteObjectValue<global::Info.Subscription.Dotnet.Models.Infosoft.S4.Billing.Contracts.Period>("period", Period);
             writer.WriteDoubleValue("price", Price);
-            writer.WriteLongValue("quantity", Quantity);
             writer.WriteCollectionOfObjectValues<global::Info.Subscription.Dotnet.Models.CreateProductTaxDetail>("taxDetails", TaxDetails);
         }
     }

@@ -10,15 +10,17 @@ class ProductTaxDetailView(Parsable):
     """
     A product tax detail view.
     """
-    # Gets or sets the amount including taxes.
+    # The total amount including taxes.
     amount: Optional[float] = None
-    # Gets the description.
+    # The description.
     description: Optional[str] = None
-    # Gets the identifier of the product.
+    # The identifier of the product.
     product_id: Optional[UUID] = None
-    # Gets the tax percent.
+    # The quantity sold. If not defined defaults to 1.
+    quantity: Optional[int] = None
+    # The tax percent.
     tax_percent: Optional[float] = None
-    # Gets the amount without taxes.
+    # The total amount without taxes.
     taxable_amount: Optional[float] = None
     
     @staticmethod
@@ -41,6 +43,7 @@ class ProductTaxDetailView(Parsable):
             "amount": lambda n : setattr(self, 'amount', n.get_float_value()),
             "description": lambda n : setattr(self, 'description', n.get_str_value()),
             "productId": lambda n : setattr(self, 'product_id', n.get_uuid_value()),
+            "quantity": lambda n : setattr(self, 'quantity', n.get_int_value()),
             "taxPercent": lambda n : setattr(self, 'tax_percent', n.get_float_value()),
             "taxableAmount": lambda n : setattr(self, 'taxable_amount', n.get_float_value()),
         }
@@ -57,6 +60,7 @@ class ProductTaxDetailView(Parsable):
         writer.write_float_value("amount", self.amount)
         writer.write_str_value("description", self.description)
         writer.write_uuid_value("productId", self.product_id)
+        writer.write_int_value("quantity", self.quantity)
         writer.write_float_value("taxPercent", self.tax_percent)
         writer.write_float_value("taxableAmount", self.taxable_amount)
     

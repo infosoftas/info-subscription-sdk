@@ -6,10 +6,10 @@ from typing import Any, Optional, TYPE_CHECKING, Union
 from uuid import UUID
 
 if TYPE_CHECKING:
-    from .infosoft.s4.subscriptions.contracts.permanent_discount import PermanentDiscount
-    from .plan_product import PlanProduct
-    from .subscription_plan_draft_additional_product import SubscriptionPlanDraftAdditionalProduct
-    from .subscription_plan_draft_chain import SubscriptionPlanDraftChain
+    from ......plan_product import PlanProduct
+    from ......subscription_plan_draft_additional_product import SubscriptionPlanDraftAdditionalProduct
+    from ......subscription_plan_draft_chain import SubscriptionPlanDraftChain
+    from ....subscriptions.contracts.permanent_discount import PermanentDiscount
 
 @dataclass
 class SubscriptionPlanDraft(Parsable):
@@ -69,15 +69,15 @@ class SubscriptionPlanDraft(Parsable):
         The deserialization information for the current model
         Returns: dict[str, Callable[[ParseNode], None]]
         """
-        from .infosoft.s4.subscriptions.contracts.permanent_discount import PermanentDiscount
-        from .plan_product import PlanProduct
-        from .subscription_plan_draft_additional_product import SubscriptionPlanDraftAdditionalProduct
-        from .subscription_plan_draft_chain import SubscriptionPlanDraftChain
+        from ......plan_product import PlanProduct
+        from ......subscription_plan_draft_additional_product import SubscriptionPlanDraftAdditionalProduct
+        from ......subscription_plan_draft_chain import SubscriptionPlanDraftChain
+        from ....subscriptions.contracts.permanent_discount import PermanentDiscount
 
-        from .infosoft.s4.subscriptions.contracts.permanent_discount import PermanentDiscount
-        from .plan_product import PlanProduct
-        from .subscription_plan_draft_additional_product import SubscriptionPlanDraftAdditionalProduct
-        from .subscription_plan_draft_chain import SubscriptionPlanDraftChain
+        from ......plan_product import PlanProduct
+        from ......subscription_plan_draft_additional_product import SubscriptionPlanDraftAdditionalProduct
+        from ......subscription_plan_draft_chain import SubscriptionPlanDraftChain
+        from ....subscriptions.contracts.permanent_discount import PermanentDiscount
 
         fields: dict[str, Callable[[Any], None]] = {
             "additionalProducts": lambda n : setattr(self, 'additional_products', n.get_collection_of_object_values(SubscriptionPlanDraftAdditionalProduct)),

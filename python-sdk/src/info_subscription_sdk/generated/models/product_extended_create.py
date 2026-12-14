@@ -40,8 +40,6 @@ class ProductExtendedCreate(Parsable):
     part_no: Optional[str] = None
     # Gets or sets the price.
     price: Optional[float] = None
-    # Gets or sets the identifier of the price type.
-    price_type_id: Optional[UUID] = None
     # Gets or sets the start date.
     start_date: Optional[datetime.datetime] = None
     # Gets or sets the identifier of the tax group.
@@ -81,7 +79,6 @@ class ProductExtendedCreate(Parsable):
             "organizationId": lambda n : setattr(self, 'organization_id', n.get_uuid_value()),
             "partNo": lambda n : setattr(self, 'part_no', n.get_str_value()),
             "price": lambda n : setattr(self, 'price', n.get_float_value()),
-            "priceTypeId": lambda n : setattr(self, 'price_type_id', n.get_uuid_value()),
             "startDate": lambda n : setattr(self, 'start_date', n.get_datetime_value()),
             "taxGroupId": lambda n : setattr(self, 'tax_group_id', n.get_uuid_value()),
         }
@@ -108,7 +105,6 @@ class ProductExtendedCreate(Parsable):
         writer.write_uuid_value("organizationId", self.organization_id)
         writer.write_str_value("partNo", self.part_no)
         writer.write_float_value("price", self.price)
-        writer.write_uuid_value("priceTypeId", self.price_type_id)
         writer.write_datetime_value("startDate", self.start_date)
         writer.write_uuid_value("taxGroupId", self.tax_group_id)
     

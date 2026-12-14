@@ -1,8 +1,11 @@
 <?php
 
-namespace Infosoft\InfoSubscription\Generated\Models;
+namespace Infosoft\InfoSubscription\Generated\Models\Infosoft\S4\Api\DataContracts\V1;
 
 use Infosoft\InfoSubscription\Generated\Models\Infosoft\S4\Subscriptions\Contracts\PermanentDiscount;
+use Infosoft\InfoSubscription\Generated\Models\PlanProduct;
+use Infosoft\InfoSubscription\Generated\Models\SubscriptionPlanDraftAdditionalProduct;
+use Infosoft\InfoSubscription\Generated\Models\SubscriptionPlanDraftChain;
 use Microsoft\Kiota\Abstractions\Serialization\Parsable;
 use Microsoft\Kiota\Abstractions\Serialization\ParseNode;
 use Microsoft\Kiota\Abstractions\Serialization\SerializationWriter;

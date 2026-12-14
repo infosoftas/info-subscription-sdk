@@ -13,7 +13,7 @@ namespace Info.Subscription.Dotnet.Models
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class OrderCompletionProcessOptions : IParsable
     {
-        /// <summary>The maximum wait/polling timeout, in milliseconds before the API will no longer wait and produce a synchronous result. Set to 0 or negative to disable polling entirely.                         The system max timeout takes precedence over this setting.             The completion process may timeout before this setting is reached.             The max timeout is currently aproximately 60 seconds, but is subject to change.             Waiting for this long is NOT recommended.</summary>
+        /// <summary>The maximum wait/polling timeout in milliseconds. Set to 0 to disable polling, or use a value from 10 to 60000 inclusive.                         The system max timeout takes precedence over this setting.             The completion process may timeout before this setting is reached.             The max timeout is currently aproximately 60 seconds, but is subject to change.             Waiting for this long is NOT recommended.</summary>
         public int? MaxPollingTimeout { get; set; }
         /// <summary>
         /// Instantiates a new <see cref="global::Info.Subscription.Dotnet.Models.OrderCompletionProcessOptions"/> and sets the default values.

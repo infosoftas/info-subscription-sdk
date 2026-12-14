@@ -78,11 +78,6 @@ class ProductExtendedCreate implements Parsable
     private ?float $price = null;
     
     /**
-     * @var string|null $priceTypeId Gets or sets the identifier of the price type.
-    */
-    private ?string $priceTypeId = null;
-    
-    /**
      * @var DateTime|null $startDate Gets or sets the start date.
     */
     private ?DateTime $startDate = null;
@@ -185,7 +180,6 @@ class ProductExtendedCreate implements Parsable
             'organizationId' => fn(ParseNode $n) => $o->setOrganizationId($n->getStringValue()),
             'partNo' => fn(ParseNode $n) => $o->setPartNo($n->getStringValue()),
             'price' => fn(ParseNode $n) => $o->setPrice($n->getFloatValue()),
-            'priceTypeId' => fn(ParseNode $n) => $o->setPriceTypeId($n->getStringValue()),
             'startDate' => fn(ParseNode $n) => $o->setStartDate($n->getDateTimeValue()),
             'taxGroupId' => fn(ParseNode $n) => $o->setTaxGroupId($n->getStringValue()),
         ];
@@ -232,14 +226,6 @@ class ProductExtendedCreate implements Parsable
     }
 
     /**
-     * Gets the priceTypeId property value. Gets or sets the identifier of the price type.
-     * @return string|null
-    */
-    public function getPriceTypeId(): ?string {
-        return $this->priceTypeId;
-    }
-
-    /**
      * Gets the startDate property value. Gets or sets the start date.
      * @return DateTime|null
     */
@@ -273,7 +259,6 @@ class ProductExtendedCreate implements Parsable
         $writer->writeStringValue('organizationId', $this->getOrganizationId());
         $writer->writeStringValue('partNo', $this->getPartNo());
         $writer->writeFloatValue('price', $this->getPrice());
-        $writer->writeStringValue('priceTypeId', $this->getPriceTypeId());
         $writer->writeDateTimeValue('startDate', $this->getStartDate());
         $writer->writeStringValue('taxGroupId', $this->getTaxGroupId());
     }
@@ -380,14 +365,6 @@ class ProductExtendedCreate implements Parsable
     */
     public function setPrice(?float $value): void {
         $this->price = $value;
-    }
-
-    /**
-     * Sets the priceTypeId property value. Gets or sets the identifier of the price type.
-     * @param string|null $value Value to set for the priceTypeId property.
-    */
-    public function setPriceTypeId(?string $value): void {
-        $this->priceTypeId = $value;
     }
 
     /**

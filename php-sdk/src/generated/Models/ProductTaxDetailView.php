@@ -12,27 +12,32 @@ use Microsoft\Kiota\Abstractions\Serialization\SerializationWriter;
 class ProductTaxDetailView implements Parsable 
 {
     /**
-     * @var float|null $amount Gets or sets the amount including taxes.
+     * @var float|null $amount The total amount including taxes.
     */
     private ?float $amount = null;
     
     /**
-     * @var string|null $description Gets the description.
+     * @var string|null $description The description.
     */
     private ?string $description = null;
     
     /**
-     * @var string|null $productId Gets the identifier of the product.
+     * @var string|null $productId The identifier of the product.
     */
     private ?string $productId = null;
     
     /**
-     * @var float|null $taxableAmount Gets the amount without taxes.
+     * @var int|null $quantity The quantity sold. If not defined defaults to 1.
+    */
+    private ?int $quantity = null;
+    
+    /**
+     * @var float|null $taxableAmount The total amount without taxes.
     */
     private ?float $taxableAmount = null;
     
     /**
-     * @var float|null $taxPercent Gets the tax percent.
+     * @var float|null $taxPercent The tax percent.
     */
     private ?float $taxPercent = null;
     
@@ -46,7 +51,7 @@ class ProductTaxDetailView implements Parsable
     }
 
     /**
-     * Gets the amount property value. Gets or sets the amount including taxes.
+     * Gets the amount property value. The total amount including taxes.
      * @return float|null
     */
     public function getAmount(): ?float {
@@ -54,7 +59,7 @@ class ProductTaxDetailView implements Parsable
     }
 
     /**
-     * Gets the description property value. Gets the description.
+     * Gets the description property value. The description.
      * @return string|null
     */
     public function getDescription(): ?string {
@@ -71,13 +76,14 @@ class ProductTaxDetailView implements Parsable
             'amount' => fn(ParseNode $n) => $o->setAmount($n->getFloatValue()),
             'description' => fn(ParseNode $n) => $o->setDescription($n->getStringValue()),
             'productId' => fn(ParseNode $n) => $o->setProductId($n->getStringValue()),
+            'quantity' => fn(ParseNode $n) => $o->setQuantity($n->getIntegerValue()),
             'taxableAmount' => fn(ParseNode $n) => $o->setTaxableAmount($n->getFloatValue()),
             'taxPercent' => fn(ParseNode $n) => $o->setTaxPercent($n->getFloatValue()),
         ];
     }
 
     /**
-     * Gets the productId property value. Gets the identifier of the product.
+     * Gets the productId property value. The identifier of the product.
      * @return string|null
     */
     public function getProductId(): ?string {
@@ -85,7 +91,15 @@ class ProductTaxDetailView implements Parsable
     }
 
     /**
-     * Gets the taxableAmount property value. Gets the amount without taxes.
+     * Gets the quantity property value. The quantity sold. If not defined defaults to 1.
+     * @return int|null
+    */
+    public function getQuantity(): ?int {
+        return $this->quantity;
+    }
+
+    /**
+     * Gets the taxableAmount property value. The total amount without taxes.
      * @return float|null
     */
     public function getTaxableAmount(): ?float {
@@ -93,7 +107,7 @@ class ProductTaxDetailView implements Parsable
     }
 
     /**
-     * Gets the taxPercent property value. Gets the tax percent.
+     * Gets the taxPercent property value. The tax percent.
      * @return float|null
     */
     public function getTaxPercent(): ?float {
@@ -108,12 +122,13 @@ class ProductTaxDetailView implements Parsable
         $writer->writeFloatValue('amount', $this->getAmount());
         $writer->writeStringValue('description', $this->getDescription());
         $writer->writeStringValue('productId', $this->getProductId());
+        $writer->writeIntegerValue('quantity', $this->getQuantity());
         $writer->writeFloatValue('taxableAmount', $this->getTaxableAmount());
         $writer->writeFloatValue('taxPercent', $this->getTaxPercent());
     }
 
     /**
-     * Sets the amount property value. Gets or sets the amount including taxes.
+     * Sets the amount property value. The total amount including taxes.
      * @param float|null $value Value to set for the amount property.
     */
     public function setAmount(?float $value): void {
@@ -121,7 +136,7 @@ class ProductTaxDetailView implements Parsable
     }
 
     /**
-     * Sets the description property value. Gets the description.
+     * Sets the description property value. The description.
      * @param string|null $value Value to set for the description property.
     */
     public function setDescription(?string $value): void {
@@ -129,7 +144,7 @@ class ProductTaxDetailView implements Parsable
     }
 
     /**
-     * Sets the productId property value. Gets the identifier of the product.
+     * Sets the productId property value. The identifier of the product.
      * @param string|null $value Value to set for the productId property.
     */
     public function setProductId(?string $value): void {
@@ -137,7 +152,15 @@ class ProductTaxDetailView implements Parsable
     }
 
     /**
-     * Sets the taxableAmount property value. Gets the amount without taxes.
+     * Sets the quantity property value. The quantity sold. If not defined defaults to 1.
+     * @param int|null $value Value to set for the quantity property.
+    */
+    public function setQuantity(?int $value): void {
+        $this->quantity = $value;
+    }
+
+    /**
+     * Sets the taxableAmount property value. The total amount without taxes.
      * @param float|null $value Value to set for the taxableAmount property.
     */
     public function setTaxableAmount(?float $value): void {
@@ -145,7 +168,7 @@ class ProductTaxDetailView implements Parsable
     }
 
     /**
-     * Sets the taxPercent property value. Gets the tax percent.
+     * Sets the taxPercent property value. The tax percent.
      * @param float|null $value Value to set for the taxPercent property.
     */
     public function setTaxPercent(?float $value): void {

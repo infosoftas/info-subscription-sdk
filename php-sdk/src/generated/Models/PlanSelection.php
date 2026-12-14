@@ -2,6 +2,7 @@
 
 namespace Infosoft\InfoSubscription\Generated\Models;
 
+use Infosoft\InfoSubscription\Generated\Models\Infosoft\S4\Api\DataContracts\V1\SubscriptionPlanDraft;
 use Microsoft\Kiota\Abstractions\Serialization\Parsable;
 use Microsoft\Kiota\Abstractions\Serialization\ParseNode;
 use Microsoft\Kiota\Abstractions\Serialization\SerializationWriter;

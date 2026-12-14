@@ -10,7 +10,6 @@ class PackageRules extends Enum {
     public const FIXED_PRICE = "FixedPrice";
     public const DISCOUNT_PERCENT = "DiscountPercent";
     public const DISCOUNT_AMOUNT = "DiscountAmount";
-    public const DISCOUNT_PERCENT_FOR_NUMBER_OF_PRODUCTS = "DiscountPercentForNumberOfProducts";
     public const AUTOMATIC_STOP = "AutomaticStop";
     public const ALLOW_PRICE_OVERRIDE = "AllowPriceOverride";
 }

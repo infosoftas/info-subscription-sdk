@@ -6,7 +6,7 @@ using Microsoft.Kiota.Abstractions.Serialization;
 using System.Collections.Generic;
 using System.IO;
 using System;
-namespace Info.Subscription.Dotnet.Models
+namespace Info.Subscription.Dotnet.Models.Infosoft.S4.Api.DataContracts.V1
 {
     /// <summary>
     /// An inline subscription plan definition to be created during order processing.
@@ -113,12 +113,12 @@ namespace Info.Subscription.Dotnet.Models
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
-        /// <returns>A <see cref="global::Info.Subscription.Dotnet.Models.SubscriptionPlanDraft"/></returns>
+        /// <returns>A <see cref="global::Info.Subscription.Dotnet.Models.Infosoft.S4.Api.DataContracts.V1.SubscriptionPlanDraft"/></returns>
         /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-        public static global::Info.Subscription.Dotnet.Models.SubscriptionPlanDraft CreateFromDiscriminatorValue(IParseNode parseNode)
+        public static global::Info.Subscription.Dotnet.Models.Infosoft.S4.Api.DataContracts.V1.SubscriptionPlanDraft CreateFromDiscriminatorValue(IParseNode parseNode)
         {
             if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-            return new global::Info.Subscription.Dotnet.Models.SubscriptionPlanDraft();
+            return new global::Info.Subscription.Dotnet.Models.Infosoft.S4.Api.DataContracts.V1.SubscriptionPlanDraft();
         }
         /// <summary>
         /// The deserialization information for the current model
