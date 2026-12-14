@@ -16,7 +16,7 @@ namespace Info.Subscription.Dotnet.Models
     {
         /// <summary>The total amount on the detail/line (NOT the Unit amount).</summary>
         public double? Amount { get; set; }
-        /// <summary>Gets or sets the currency.</summary>
+        /// <summary>The currency.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Currency { get; set; }
@@ -24,9 +24,9 @@ namespace Info.Subscription.Dotnet.Models
 #else
         public string Currency { get; set; }
 #endif
-        /// <summary>Gets or sets the identifier.</summary>
+        /// <summary>The identifier.</summary>
         public Guid? Id { get; set; }
-        /// <summary>Gets or sets the identifier of the next subscription.</summary>
+        /// <summary>The identifier of the next subscription, if the detail relates to a subscription.</summary>
         public Guid? NextSubscriptionId { get; set; }
         /// <summary>The identifier of the order the detail is associated with (if any).</summary>
         public Guid? OrderId { get; set; }
@@ -40,11 +40,11 @@ namespace Info.Subscription.Dotnet.Models
 #endif
         /// <summary>The quantity sold. If not defined defaults to 1.</summary>
         public long? Quantity { get; set; }
-        /// <summary>Gets or sets the identifier of the subscriber.</summary>
+        /// <summary>The identifier of the subscriber.</summary>
         public Guid? SubscriberId { get; set; }
-        /// <summary>Gets or sets the identifier of the subscription.</summary>
+        /// <summary>The identifier of the subscription.</summary>
         public Guid? SubscriptionId { get; set; }
-        /// <summary>Gets or sets the tax details.</summary>
+        /// <summary>The tax details.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<global::Info.Subscription.Dotnet.Models.ProductTaxDetailView>? TaxDetails { get; set; }

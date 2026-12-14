@@ -28,14 +28,9 @@ class PaymentDemandTransaction implements Parsable
     private ?Period $period = null;
     
     /**
-     * @var float|null $price The total price/amount of the line (NOT the unit price).
+     * @var float|null $price The total price/amount of the line (NOT the unit price). When tax details are given, their tax inclusive amounts must add up to this.
     */
     private ?float $price = null;
-    
-    /**
-     * @var int|null $quantity The quantity of the product. If not defined defaults to 1.
-    */
-    private ?int $quantity = null;
     
     /**
      * @var array<CreateProductTaxDetail>|null $taxDetails A breakdown of how tax is divided for the transaction.
@@ -78,7 +73,6 @@ class PaymentDemandTransaction implements Parsable
             'description' => fn(ParseNode $n) => $o->setDescription($n->getStringValue()),
             'period' => fn(ParseNode $n) => $o->setPeriod($n->getObjectValue([Period::class, 'createFromDiscriminatorValue'])),
             'price' => fn(ParseNode $n) => $o->setPrice($n->getFloatValue()),
-            'quantity' => fn(ParseNode $n) => $o->setQuantity($n->getIntegerValue()),
             'taxDetails' => fn(ParseNode $n) => $o->setTaxDetails($n->getCollectionOfObjectValues([CreateProductTaxDetail::class, 'createFromDiscriminatorValue'])),
         ];
     }
@@ -92,19 +86,11 @@ class PaymentDemandTransaction implements Parsable
     }
 
     /**
-     * Gets the price property value. The total price/amount of the line (NOT the unit price).
+     * Gets the price property value. The total price/amount of the line (NOT the unit price). When tax details are given, their tax inclusive amounts must add up to this.
      * @return float|null
     */
     public function getPrice(): ?float {
         return $this->price;
-    }
-
-    /**
-     * Gets the quantity property value. The quantity of the product. If not defined defaults to 1.
-     * @return int|null
-    */
-    public function getQuantity(): ?int {
-        return $this->quantity;
     }
 
     /**
@@ -124,7 +110,6 @@ class PaymentDemandTransaction implements Parsable
         $writer->writeStringValue('description', $this->getDescription());
         $writer->writeObjectValue('period', $this->getPeriod());
         $writer->writeFloatValue('price', $this->getPrice());
-        $writer->writeIntegerValue('quantity', $this->getQuantity());
         $writer->writeCollectionOfObjectValues('taxDetails', $this->getTaxDetails());
     }
 
@@ -153,19 +138,11 @@ class PaymentDemandTransaction implements Parsable
     }
 
     /**
-     * Sets the price property value. The total price/amount of the line (NOT the unit price).
+     * Sets the price property value. The total price/amount of the line (NOT the unit price). When tax details are given, their tax inclusive amounts must add up to this.
      * @param float|null $value Value to set for the price property.
     */
     public function setPrice(?float $value): void {
         $this->price = $value;
-    }
-
-    /**
-     * Sets the quantity property value. The quantity of the product. If not defined defaults to 1.
-     * @param int|null $value Value to set for the quantity property.
-    */
-    public function setQuantity(?int $value): void {
-        $this->quantity = $value;
     }
 
     /**

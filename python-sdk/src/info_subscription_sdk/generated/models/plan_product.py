@@ -3,20 +3,18 @@ from collections.abc import Callable
 from dataclasses import dataclass, field
 from kiota_abstractions.serialization import Parsable, ParseNode, SerializationWriter
 from typing import Any, Optional, TYPE_CHECKING, Union
-from uuid import UUID
 
 if TYPE_CHECKING:
+    from .plan_product_base import PlanProductBase
     from .price import Price
 
+from .plan_product_base import PlanProductBase
+
 @dataclass
-class PlanProduct(Parsable):
+class PlanProduct(PlanProductBase, Parsable):
     """
     Specifies a product with quantity and optional unit price for a subscription plan.
     """
-    # Gets or sets the identifier of the product.
-    product_id: Optional[UUID] = None
-    # Gets or sets the quantity.
-    quantity: Optional[int] = None
     # Represents a flattened DTO version of the Price class.
     unit_price: Optional[Price] = None
     
@@ -36,15 +34,17 @@ class PlanProduct(Parsable):
         The deserialization information for the current model
         Returns: dict[str, Callable[[ParseNode], None]]
         """
+        from .plan_product_base import PlanProductBase
         from .price import Price
 
+        from .plan_product_base import PlanProductBase
         from .price import Price
 
         fields: dict[str, Callable[[Any], None]] = {
-            "productId": lambda n : setattr(self, 'product_id', n.get_uuid_value()),
-            "quantity": lambda n : setattr(self, 'quantity', n.get_int_value()),
             "unitPrice": lambda n : setattr(self, 'unit_price', n.get_object_value(Price)),
         }
+        super_fields = super().get_field_deserializers()
+        fields.update(super_fields)
         return fields
     
     def serialize(self,writer: SerializationWriter) -> None:
@@ -55,8 +55,7 @@ class PlanProduct(Parsable):
         """
         if writer is None:
             raise TypeError("writer cannot be null.")
-        writer.write_uuid_value("productId", self.product_id)
-        writer.write_int_value("quantity", self.quantity)
+        super().serialize(writer)
         writer.write_object_value("unitPrice", self.unit_price)
     
 

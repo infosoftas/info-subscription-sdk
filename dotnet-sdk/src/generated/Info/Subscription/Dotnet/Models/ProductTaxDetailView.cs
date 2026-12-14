@@ -13,9 +13,9 @@ namespace Info.Subscription.Dotnet.Models
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class ProductTaxDetailView : IParsable
     {
-        /// <summary>Gets or sets the amount including taxes.</summary>
+        /// <summary>The total amount including taxes.</summary>
         public double? Amount { get; set; }
-        /// <summary>Gets the description.</summary>
+        /// <summary>The description.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Description { get; set; }
@@ -23,11 +23,13 @@ namespace Info.Subscription.Dotnet.Models
 #else
         public string Description { get; set; }
 #endif
-        /// <summary>Gets the identifier of the product.</summary>
+        /// <summary>The identifier of the product.</summary>
         public Guid? ProductId { get; set; }
-        /// <summary>Gets the amount without taxes.</summary>
+        /// <summary>The quantity sold. If not defined defaults to 1.</summary>
+        public long? Quantity { get; set; }
+        /// <summary>The total amount without taxes.</summary>
         public double? TaxableAmount { get; set; }
-        /// <summary>Gets the tax percent.</summary>
+        /// <summary>The tax percent.</summary>
         public double? TaxPercent { get; set; }
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
@@ -50,6 +52,7 @@ namespace Info.Subscription.Dotnet.Models
                 { "amount", n => { Amount = n.GetDoubleValue(); } },
                 { "description", n => { Description = n.GetStringValue(); } },
                 { "productId", n => { ProductId = n.GetGuidValue(); } },
+                { "quantity", n => { Quantity = n.GetLongValue(); } },
                 { "taxPercent", n => { TaxPercent = n.GetDoubleValue(); } },
                 { "taxableAmount", n => { TaxableAmount = n.GetDoubleValue(); } },
             };
@@ -64,6 +67,7 @@ namespace Info.Subscription.Dotnet.Models
             writer.WriteDoubleValue("amount", Amount);
             writer.WriteStringValue("description", Description);
             writer.WriteGuidValue("productId", ProductId);
+            writer.WriteLongValue("quantity", Quantity);
             writer.WriteDoubleValue("taxableAmount", TaxableAmount);
             writer.WriteDoubleValue("taxPercent", TaxPercent);
         }

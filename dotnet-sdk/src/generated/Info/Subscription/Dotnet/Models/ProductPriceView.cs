@@ -31,8 +31,6 @@ namespace Info.Subscription.Dotnet.Models
         public int? NumberOfEditions { get; set; }
         /// <summary>Gets or sets the price.</summary>
         public double? Price { get; set; }
-        /// <summary>Gets or sets the identifier of the pricetype.</summary>
-        public Guid? PriceTypeId { get; set; }
         /// <summary>Gets or sets the identifier of the product.</summary>
         public Guid? ProductId { get; set; }
         /// <summary>Gets or sets the start date.</summary>
@@ -61,7 +59,6 @@ namespace Info.Subscription.Dotnet.Models
                 { "id", n => { Id = n.GetGuidValue(); } },
                 { "numberOfEditions", n => { NumberOfEditions = n.GetIntValue(); } },
                 { "price", n => { Price = n.GetDoubleValue(); } },
-                { "priceTypeId", n => { PriceTypeId = n.GetGuidValue(); } },
                 { "productId", n => { ProductId = n.GetGuidValue(); } },
                 { "startDate", n => { StartDate = n.GetDateTimeOffsetValue(); } },
             };
@@ -79,7 +76,6 @@ namespace Info.Subscription.Dotnet.Models
             writer.WriteGuidValue("id", Id);
             writer.WriteIntValue("numberOfEditions", NumberOfEditions);
             writer.WriteDoubleValue("price", Price);
-            writer.WriteGuidValue("priceTypeId", PriceTypeId);
             writer.WriteGuidValue("productId", ProductId);
             writer.WriteDateTimeOffsetValue("startDate", StartDate);
         }
